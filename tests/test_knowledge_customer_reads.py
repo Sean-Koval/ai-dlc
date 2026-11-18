@@ -12,6 +12,7 @@ import subprocess
 import pytest
 from test_git_knowledge import record
 from test_mcp_surface import call
+from typer.testing import CliRunner
 
 from ai_dlc.documentation.knowledge import Knowledge
 from ai_dlc.documentation.knowledge_check import CUSTOMER_READ
@@ -111,6 +112,37 @@ def test_mcp_tools_refuse_a_team_repositorys_customer_record(tmp_path):
     assert "body" not in got
     assert found["status"] == "ok" and found["refused"]["count"] == 1
     assert [item["id"] for item in found["items"]] == ["team-lesson"]
+
+
+def found_paths(repo, query="splunk"):
+    return [item["path"].replace("\\", "/") for item in Knowledge(repo).find(query)]
+
+
+def test_find_lists_no_customer_record_path_from_a_team_repository(tmp_path):
+    repo = knowledge_repo(tmp_path / "team")
+    assert found_paths(repo) == ["records/team.md"]
+    assert found_paths(repo, "gotcha") == []
+    from ai_dlc.cli import app
+
+    result = CliRunner().invoke(app, ["knowledge", "find", "gotcha", str(repo)])
+    assert result.exit_code == 0, result.output
+    assert "projects/alpha" not in result.output
+
+
+def test_find_in_a_customer_repository_lists_its_own_project_only(tmp_path):
+    repo = knowledge_repo(tmp_path / "alpha", CUSTOMER)
+    (repo / "projects/beta").mkdir()
+    beta = {"scope": "project", "boundary": "customer", "tags": ["splunk"]}
+    (repo / "projects/beta/secret.md").write_text(record("beta-secret", "lesson", **beta))
+    assert found_paths(repo) == ["projects/alpha/gotcha.md", "records/team.md"]
+
+
+def test_find_refuses_a_customer_record_whose_frontmatter_does_not_parse(tmp_path):
+    repo = knowledge_repo(tmp_path / "team")
+    broken = "---\nboundary: customer\ntags: [splunk\n---\nsplunk outage at alpha\n"
+    (repo / "projects/alpha/broken.md").write_text(broken)
+    (repo / "notes.md").write_text("---\ntags: [splunk\n---\nsplunk on-call notes\n")
+    assert found_paths(repo) == ["notes.md", "records/team.md"]
 
 
 def test_a_relative_location_is_relative_to_the_configuration_not_the_cwd(tmp_path, monkeypatch):

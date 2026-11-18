@@ -24,6 +24,9 @@ def _note_lock(root: Path):
         yield
 
 
+_CUSTOMER_LINE = re.compile(r"^boundary:\s*[\"']?customer\b", re.MULTILINE)
+
+
 def _note_metadata(body: str) -> dict | None:
     """Record or knowledge-note frontmatter (marker lines skipped); ``None`` for older notes."""
     from ai_dlc.documentation.knowledge_notes import split, strip_markers
@@ -98,16 +101,50 @@ class Knowledge:
         return {**found, **withheld, "items": items}
 
     def find(self, query: str, limit: int = 20) -> list[dict]:
+        """Paths and titles of notes whose name or text contains ``query``.
+
+        A ``boundary: customer`` record is listed only from a customer repository
+        declared for its own project, as ``get`` and ``search`` return it (KAN-545).
+        """
         results = []
+        declared: list[str | None] = []
         for path in sorted(self.root.rglob("*.md")):
             if path.is_symlink() or not path.resolve().is_relative_to(self.root):
                 continue
             body = path.read_text(errors="replace")
-            if query.casefold() in (path.stem + "\n" + body).casefold():
-                results.append({"path": str(path.relative_to(self.root)), "title": path.stem})
-                if len(results) >= limit:
-                    break
+            if query.casefold() not in (path.stem + "\n" + body).casefold():
+                continue
+            relative = path.relative_to(self.root)
+            if not self._findable(relative.as_posix(), body, declared):
+                continue
+            results.append({"path": str(relative), "title": path.stem})
+            if len(results) >= limit:
+                break
         return results
+
+    def _findable(self, relative: str, body: str, declared: list[str | None]) -> bool:
+        """Whether ``find`` may list a note; ``declared`` caches the repository's project.
+
+        Frontmatter that does not parse counts as customer when a line declares
+        ``boundary: customer``, so a malformed or oversized record fails closed.
+        """
+        from ai_dlc.documentation.knowledge_check import (
+            customer_repository,
+            is_customer,
+            project_of,
+        )
+        from ai_dlc.documentation.knowledge_notes import split, strip_markers
+
+        try:
+            header = split(strip_markers(body))[0] or {}
+        except ValueError:
+            header = {"boundary": "customer"} if _CUSTOMER_LINE.search(body) else {}
+        if not is_customer(header):
+            return True
+        if not declared:
+            declared.append(customer_repository(self.root))
+        owner = project_of(relative)
+        return owner is not None and owner == declared[0]
 
     def recall(self, terms: list[str], limit: int = 5, today: date | None = None) -> list[dict]:
         """Return learning paths, a first content line and provenance, without writing.
