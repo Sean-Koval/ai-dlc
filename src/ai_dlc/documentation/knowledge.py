@@ -24,7 +24,7 @@ def _note_lock(root: Path):
         yield
 
 
-_CUSTOMER_LINE = re.compile(r"^boundary:\s*[\"']?customer\b", re.MULTILINE)
+_CUSTOMER_LINE = re.compile(r"""["']?boundary["']?\s*:\s*(?:[>|][-+]?\s*)?["']?customer\b""")
 
 
 def _note_metadata(body: str) -> dict | None:
@@ -115,29 +115,32 @@ class Knowledge:
             if query.casefold() not in (path.stem + "\n" + body).casefold():
                 continue
             relative = path.relative_to(self.root)
-            if not self._findable(relative.as_posix(), body, declared):
+            if not self._findable(path, relative.as_posix(), body, declared):
                 continue
             results.append({"path": str(relative), "title": path.stem})
             if len(results) >= limit:
                 break
         return results
 
-    def _findable(self, relative: str, body: str, declared: list[str | None]) -> bool:
+    def _findable(self, path: Path, relative: str, body: str, declared: list[str | None]) -> bool:
         """Whether ``find`` may list a note; ``declared`` caches the repository's project.
 
-        Frontmatter that does not parse counts as customer when a line declares
-        ``boundary: customer``, so a malformed or oversized record fails closed.
+        The header is read as ``get`` and ``search`` read it, whatever the body's size.
+        A note with no header that parses counts as customer when its text names
+        ``boundary: customer`` in any YAML spelling, so a malformed record fails closed.
         """
         from ai_dlc.documentation.knowledge_check import (
             customer_repository,
             is_customer,
             project_of,
         )
-        from ai_dlc.documentation.knowledge_notes import split, strip_markers
+        from ai_dlc.documentation.record_index import read_header
 
         try:
-            header = split(strip_markers(body))[0] or {}
+            header = read_header(path)
         except ValueError:
+            header = None
+        if header is None:
             header = {"boundary": "customer"} if _CUSTOMER_LINE.search(body) else {}
         if not is_customer(header):
             return True

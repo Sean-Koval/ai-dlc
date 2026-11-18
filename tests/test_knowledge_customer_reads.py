@@ -145,6 +145,24 @@ def test_find_refuses_a_customer_record_whose_frontmatter_does_not_parse(tmp_pat
     assert found_paths(repo) == ["notes.md", "records/team.md"]
 
 
+@pytest.mark.parametrize(
+    "header",
+    [
+        "boundary: customer\n",
+        "boundary : customer\n",
+        '"boundary": customer\n',
+        "boundary: >-\n  customer\n",
+        "boundary: customer\ntags: [splunk\n",
+    ],
+)
+def test_find_refuses_an_oversized_customer_record_in_any_spelling(tmp_path, header):
+    repo = knowledge_repo(tmp_path / "team")
+    big = "---\n" + header + "---\n" + "splunk outage at alpha\n" * 4000
+    (repo / "projects/alpha/big.md").write_text(big)
+    (repo / "projects/alpha/bom.md").write_text("\ufeff---\n" + header + "---\nsplunk\n")
+    assert found_paths(repo) == ["records/team.md"]
+
+
 def test_a_relative_location_is_relative_to_the_configuration_not_the_cwd(tmp_path, monkeypatch):
     root = tmp_path / "project"
     knowledge_repo(root / "knowledge", CUSTOMER)
