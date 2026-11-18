@@ -125,21 +125,27 @@ class Knowledge:
     def _findable(self, path: Path, relative: str, body: str, declared: list[str | None]) -> bool:
         """Whether ``find`` or ``recall`` may return a note; ``declared`` caches the project.
 
-        The header is read as ``get`` and ``search`` read it, whatever the body's size.
-        A note with no header that parses counts as customer when its text names
-        ``boundary: customer`` in any YAML spelling, so a malformed record fails closed.
+        The header is read as ``get`` and ``search`` read it, whatever the body's size,
+        then as a note's (after marker lines). A note with no header that parses counts
+        as customer when its text names ``boundary: customer``, so it fails closed.
         """
         from ai_dlc.documentation.knowledge_check import (
             customer_repository,
             is_customer,
             project_of,
         )
+        from ai_dlc.documentation.knowledge_notes import split, strip_markers
         from ai_dlc.documentation.record_index import read_header
 
         try:
             header = read_header(path)
         except ValueError:
             header = None
+        if header is None:
+            try:
+                header = split(strip_markers(body).lstrip("\ufeff \t\r\n"))[0]
+            except ValueError:
+                header = None
         if header is None:
             header = {"boundary": "customer"} if _CUSTOMER_LINE.search(body) else {}
         if not is_customer(header):
