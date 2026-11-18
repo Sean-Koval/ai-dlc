@@ -45,7 +45,7 @@ ai-dlc knowledge promote LES-0004 --to ../team-knowledge \
 Promote refuses to run without `--to` or from a team repository. Customer records
 live only in their customer's repository. `knowledge check` fails a
 `boundary: customer` record anywhere else, even outside `[check] roots`. Knowledge
-reads (`get`, `search`, `records`) refuse to return one there, and `find` leaves its path out. A customer repository
+reads (`get`, `search`, `records`) refuse to return one there, and `find` and learning recall leave it out. A customer repository
 returns customer records of its own project only.
 
 Without `--dry-run`, it commits a team Source and a derived team record on a new
