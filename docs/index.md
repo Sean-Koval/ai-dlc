@@ -115,3 +115,8 @@ ai-dlc project check --required
   <a class="af-tool" href="decisions/0001-refocus-ai-dlc/"><small>Scope and freeze</small><b>ADR 0001</b><span>What is in scope, and what is frozen.</span></a>
   <a class="af-tool" href="release-verification/"><small>Evidence</small><b>Release verification</b><span>What was verified in the current release.</span></a>
 </div>
+
+[ADR 0002](decisions/0002-jira-work-tracker-and-trace-correlation.md),
+[ADR 0003](decisions/0003-second-brain-capture-and-publish.md) and
+[ADR 0004](decisions/0004-knowledge-system-scope.md) amend ADR 0001's scope; the
+[roadmap](roadmap.md) says what works today and what comes next.
