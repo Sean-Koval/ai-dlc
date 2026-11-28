@@ -1,0 +1,80 @@
+{
+  "decisions": [
+    {
+      "bound": {
+        "catalog:docs/development-workflow.md": "0fba88526a61571ce49e91b2159325061a7c54ba5466e651565eabb2f910e7c6",
+        "docs/development-workflow.md": "63770e32afb7bbcfbed1a6af0512bd7e18d4a4ddbc4e043844d0b6fa781b51ae"
+      },
+      "outcome": "updated",
+      "reason": "The four phase cards use the shared af-phases / af-phase classes instead of the local dlc- ones; stages and contracts are unchanged.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/development-workflow.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/index.md": "65c0b0508964e9cb9cc7d68cef118ffcaf83bd6b4524054d54306e09f8a57810",
+        "docs/index.md": "bdb1e82e543e9806551c8a28163137d635b791dda8d94f578d8d7a056ce18a9b"
+      },
+      "outcome": "updated",
+      "reason": "Card rows use the shared af-tools--3 class; one sentence under Read next restores the links to ADRs 0002 to 0004 and the roadmap that the card row dropped. No fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/index.md"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/airframe-docs.css": "c5fa312585c17311fee2ee0a66f68f9120aae0acaf84d6b5da0c09c23cd90ca8"
+      },
+      "outcome": "updated",
+      "reason": "Vendored unmodified from agent-factory theme-v18 by scripts/sync-airframe.sh. theme-v17 adds one type scale, a 36rem reading measure, open tables and one caption style; theme-v18 adds the page-pattern classes (af-actions, af-tiles, af-steps, af-phases, af-next, af-tools--N, table wrappers). Allowed theme-refresh maintenance under the ADR 0001 freeze.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/airframe-docs.css"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/airframe-tokens.json": "4ff44cf588a752226ad7efc2f27e5dabfb367bc28b7481af1175f10522e7566b"
+      },
+      "outcome": "updated",
+      "reason": "Vendored unmodified from agent-factory theme-v18 by scripts/sync-airframe.sh. Only the release stamp changes; no token is added, renamed or removed and no value changes.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/airframe-tokens.json"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/airframe.css": "88ef7310855c35359e4f5250c1282f87a919cc8406b036acfc26b3f60f44491c"
+      },
+      "outcome": "updated",
+      "reason": "Vendored unmodified from agent-factory theme-v18 by scripts/sync-airframe.sh. Only the release stamp in the header comment changes; no token value changes.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/airframe.css"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/product.css": "2b055488c89596a3ea1bfe4bb0d18ff5637990394235575d1fc3cc603422e229"
+      },
+      "outcome": "updated",
+      "reason": "The local .dlc-cols-3 and .dlc-phases rules are removed because theme-v18 ships af-tools--3 and af-phases; the footer previous/next rule stays (theme-v18 still cuts the titles without it) and no longer reserves row width for the hidden previous title on phones.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/product.css"
+    },
+    {
+      "bound": {
+        "catalog:docs/workflows/how-it-fits.md": "0032744a2746dd1b4e47f09fc1cc9c4d6f8c8cfe90990b464f56a0abc1d1ac10",
+        "docs/workflows/how-it-fits.md": "469fdccf4edc4314e81f6dcc4b74d3586f2e49d29e980e865d195e55030c9095"
+      },
+      "outcome": "updated",
+      "reason": "The four-phase HTML strip is a Mermaid flowchart again (top-down), as CONTRIBUTING stores diagrams; same four phases and labels.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/workflows/how-it-fits.md"
+    },
+    {
+      "bound": {
+        "scripts/sync-airframe.sh": "1299120bba887738a67efca08fcf1d697bb7255b286238371da2a8e838c5a303"
+      },
+      "outcome": "updated",
+      "reason": "CURRENT moves from theme-v14 to theme-v18, the release this repo now vendors; the fetch logic is unchanged.",
+      "reviewer": "Claude (agent)",
+      "target": "scripts/sync-airframe.sh"
+    }
+  ],
+  "schema": 2
+}
