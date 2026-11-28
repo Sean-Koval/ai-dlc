@@ -1,0 +1,125 @@
+{
+  "decisions": [
+    {
+      "bound": {
+        "catalog:docs/design/native-tool-composition.md": "18a92608cc11a6f589cdb49f8c52d5abbad6f2551a9641f3871b8c908261ab8a",
+        "docs/design/native-tool-composition.md": "c5b3cae0ea193ac0cecc2963de271717d0d1a8277a0bd7ec380be448ff514ed4"
+      },
+      "outcome": "updated",
+      "reason": "A closing Next list (af-next) links related pages with one sentence each taken from their ledes; no fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/native-tool-composition.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/design/project-documentation.md": "7bc33b53adb70cdd3f379d954ff9be0195cc9990b8f8a586f5d46a4e68332c92",
+        "docs/design/project-documentation.md": "03cf71fdc9d5aa65e425a701a96f17cb7026aecd0ffb6d47ab4d4c5371e2e2e8"
+      },
+      "outcome": "updated",
+      "reason": "A closing Next list (af-next) links related pages with one sentence each taken from their ledes; no fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/project-documentation.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/design/provider-connections.md": "9128aae2177747013b85dc5443fd88a76df3ef0a5a09e13095acebd0d97e961c",
+        "docs/design/provider-connections.md": "0fa4bba3345516a78e02660e9362a4ee7b3797843b0d3325a4e6b817fc035424"
+      },
+      "outcome": "updated",
+      "reason": "A closing Next list (af-next) links related pages with one sentence each taken from their ledes; no fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/provider-connections.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/design/session-join-key.md": "06116fb1e6d8f52e6807228dbefcb3b30128a2e489ea70eecf257625c07d7cba",
+        "docs/design/session-join-key.md": "1cc0eb5eac6b40881affab7fa296f177b2ef6a256c24c164e43172f0e9d79d5e"
+      },
+      "outcome": "updated",
+      "reason": "A closing Next list (af-next) links related pages with one sentence each taken from their ledes; no fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/session-join-key.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/design/terms.md": "c73d330992c018a1155e4402335d152088f754bacfb4f0ae20dcf8caddbf2c67",
+        "docs/design/terms.md": "35d583dc31c9daba273125a948f7951e1c50d75caa28c2198d6ff46d161cbdd1"
+      },
+      "outcome": "updated",
+      "reason": "The Capabilities table is wrapped in af-table--stack so its rows stack on phones, and a closing Next list links three related pages. No definition changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/terms.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/migration.md": "c1b9caa801f3290374b6a0d8129a008100852b2a665f2dea55ed3e17b5f4ff39",
+        "docs/migration.md": "b30a45dc5a061b6357416714845b63ba47f67e6c978b863b9b82e8960a4a2493"
+      },
+      "outcome": "updated",
+      "reason": "Structure only: long paragraphs and sentences split, enumerations turned into lists or tables, subheadings added and commands moved into code blocks. Every command, flag, path, number and caveat is kept; no fact changed and prose did not grow.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/migration.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/product-direction.md": "51c77801463e07f0a30be18f575c2a7142670fc4b6138c842213a0767c5a21fa",
+        "docs/product-direction.md": "4fbf1084fe69fcac0acbf165b1f3bc0bf0738c8e1ea942252b2d80f7ce438085"
+      },
+      "outcome": "updated",
+      "reason": "The responsibilities table is wrapped in af-table--stack so its rows stack on phones, and the Navigation list becomes the shared Next (af-next) list with the same links. No statement changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/product-direction.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/release-verification.md": "972bf86b6da5f20b3d01762982880533ba0c99b22933aa95273590923721dad0",
+        "docs/release-verification.md": "b71c71128b0bf1c2ac4b66af7703f94ea45ea7674d2a3ef272da8bf121db3de9"
+      },
+      "outcome": "updated",
+      "reason": "Structure only: long paragraphs and sentences split, enumerations turned into lists or tables, subheadings added and commands moved into code blocks. Every command, flag, path, number and caveat is kept; no fact changed and prose did not grow.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/release-verification.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/runbooks/machine-enrollment.md": "5749f500521eba18b71290a6e63d8abcc82967ef13035e34b90406b7c67b26ee",
+        "docs/runbooks/machine-enrollment.md": "5f6df977a57cd8413e88bbcc519f82ac445af2fa951f7b557e4fba79163bbb9c"
+      },
+      "outcome": "updated",
+      "reason": "Structure only: long paragraphs and sentences split, enumerations turned into lists or tables, subheadings added and commands moved into code blocks. Every command, flag, path, number and caveat is kept; no fact changed and prose did not grow.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/runbooks/machine-enrollment.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/workflows/design-to-implementation.md": "ee408b745f85bdc4229b75b8dfd6c9074257194e2a65933b4ba31f56522f389d",
+        "docs/workflows/design-to-implementation.md": "7873f0e0c74fb3bed512d87733c80e76f3c76b727b30361a35ce71a961272d54"
+      },
+      "outcome": "updated",
+      "reason": "Structure only: long paragraphs and sentences split, enumerations turned into lists or tables, subheadings added and commands moved into code blocks. Every command, flag, path, number and caveat is kept; no fact changed and prose did not grow.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/workflows/design-to-implementation.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/workflows/tool-map.md": "d11334cb57c288aab7b01226790b7cc268a28991b3de5f97a98b9818d80be19e",
+        "docs/workflows/tool-map.md": "446783ca33e47b3c6d6e8e9ab86ccc3adccf293b2baf084ec88168960b16cd85"
+      },
+      "outcome": "updated",
+      "reason": "Structure only: long paragraphs and sentences split, enumerations turned into lists or tables, subheadings added and commands moved into code blocks. Every command, flag, path, number and caveat is kept; no fact changed and prose did not grow.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/workflows/tool-map.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/workflows/work-computer-setup.md": "62d0a76f141100f0e8d2219cf5e7b398c0530796f3a7fa2ae95348450d0bdbb5",
+        "docs/workflows/work-computer-setup.md": "a03e332af933319f4bc982c5f626208595efd57eff0a98627c7fe5fcd3095f76"
+      },
+      "outcome": "updated",
+      "reason": "Structure only: long paragraphs and sentences split, enumerations turned into lists or tables, subheadings added and commands moved into code blocks. Every command, flag, path, number and caveat is kept; no fact changed and prose did not grow.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/workflows/work-computer-setup.md"
+    }
+  ],
+  "schema": 2
+}
