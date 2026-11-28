@@ -31,6 +31,8 @@ Current release evidence remains in
 
 ## Prepare a work repository
 
+### Plan the onboarding
+
 Set the intended work repository explicitly. A new or unconfigured target also
 needs at least one explicit client; `generic` is the language-neutral preset:
 
@@ -43,9 +45,12 @@ WORK_ROOT=/absolute/path/to/work-repository
 
 This command only reads local routing metadata and returns an ordered plan. It
 does not execute actions, write configuration, fetch sources or establish
-client qualification. Exit 0 means that the listed actions are available.
-Review every action's exact argument array, effects, dependencies and review
-flag before running it.
+client qualification.
+
+Exit 0 means that the listed actions are available. Review every action's exact
+argument array, effects, dependencies and review flag before running it.
+
+### Adopt a fresh target
 
 For a fresh target, run the recommended adoption preview with only its explicit
 client capability. No tracker, knowledge provider, vault, account, or engine
@@ -63,23 +68,50 @@ reviewed preset directly for either target's adoption, then omit preset and
 client from later onboarding plans so the target configuration stays
 authoritative.
 
+### Existing configured repositories
+
 Existing configured repositories keep their `ai-dlc.toml` choices; onboarding
 reports a conflict when an explicit client or preset disagrees. They use their
 reviewed configuration and `project sync` workflow instead of adoption.
+
 Enrollment is optional for a self-contained project. When selected, source,
 ref, profile ID and machine ID must all be explicit; follow the separate
 [machine enrollment](../runbooks/machine-enrollment.md) preview/apply route.
 
+### After adoption
+
 After adoption, preserve the target's existing checks and add at least one
 required check for its own acceptance behavior. Then:
 
-1. Rerun onboarding: `"$AI_DLC" project onboard --root "$WORK_ROOT"`
-2. Run setup: `"$AI_DLC" project setup --root "$WORK_ROOT"`
+1. Rerun onboarding:
+
+    ```sh
+    "$AI_DLC" project onboard --root "$WORK_ROOT"
+    ```
+
+2. Run setup:
+
+    ```sh
+    "$AI_DLC" project setup --root "$WORK_ROOT"
+    ```
+
 3. Preview the render, then repeat it with `--apply`:
-   `"$AI_DLC" agents render --root "$WORK_ROOT"`
-4. Check readiness: `"$AI_DLC" project readiness --root "$WORK_ROOT"`
+
+    ```sh
+    "$AI_DLC" agents render --root "$WORK_ROOT"
+    ```
+
+4. Check readiness:
+
+    ```sh
+    "$AI_DLC" project readiness --root "$WORK_ROOT"
+    ```
+
 5. Commit the target changes and run its required checks:
-   `"$AI_DLC" project check --root "$WORK_ROOT" --required`
+
+    ```sh
+    "$AI_DLC" project check --root "$WORK_ROOT" --required
+    ```
 
 Check names alone do not prove quality or native client recognition. A
 source-generated target has no published release manifest, so use the reviewed
@@ -106,13 +138,18 @@ For GitHub delivery with optional upstream Jira outcomes, the explicit provider
 route remains available after the project-owned choices are reviewed. It is not
 the default consumer path.
 
+### GitHub Issues as the delivery tracker
+
 Omitting tracker selection preserves the legacy scaffold default. Explicitly choose
 `--tracker github-issues` for this delivery model, for personal or work repositories.
+
 Its guided connection proposes a repository-associated Project; run
 `ai-dlc provider connect github-issues` to preview it (`--issues-only` opts out
 of the Project). Follow the [GitHub setup](../github-ticket-setup.md) for the
 preview, saved-plan apply, permissions and recovery steps. Keep repository,
 account and board mappings specific to the target project.
+
+### Jira outcomes above GitHub delivery
 
 Jira can own business outcomes while GitHub owns the delivery issues. Use manual
 `artifacts.jira_parent` URL references and reciprocal links as described in
@@ -120,13 +157,19 @@ Jira can own business outcomes while GitHub owns the delivery issues. Use manual
 Jira intake and progress synchronization are planned, not enabled by the personal
 profile. This arrangement does not require selecting or connecting `jira-cloud`.
 
+### Jira as the delivery tracker
+
 If a repository should use **Jira as its delivery tracker**, explicitly substitute
 `--tracker jira-cloud` in the adoption command. Follow the
 [Jira Cloud setup](../runbooks/jira-cloud-setup.md) to select the actual site,
-account, project, issue type and workflow through reviewed discovery. This is an
+account, project, issue type and workflow through reviewed discovery.
+
+This is an
 alternative single-tracker lifecycle, not Jira/GitHub synchronization. Company
 permissions and workflow compatibility still need verification on the work
 computer.
+
+### Agent clients and connections
 
 The repeated `--agent-client` options persist this shared selection during
 `project adopt` or `project init`. Existing configured repositories can review the
@@ -139,9 +182,15 @@ agent-client = ["claude-code", "antigravity"]
 
 Keep the rest of its selected roles and repository-specific settings. For reviewed
 role/account connections, follow [native connection setup](../design/native-tool-composition.md):
-preview explicit bindings, save and apply the exact configuration plan, then
-render the native files separately. Identical shared connections deduplicate;
-conflicting account or transport identities refuse.
+
+1. Preview explicit bindings.
+2. Save and apply the exact configuration plan.
+3. Render the native files separately.
+
+Identical shared connections deduplicate; conflicting account or transport
+identities refuse.
+
+### The local MCP service
 
 To expose ai-dlc's local MCP service manually, add this definition if it is not
 already configured:
@@ -159,10 +208,14 @@ login takes place in each native client. ai-dlc lifecycle transport credentials
 and native MCP OAuth are separate connections. Configure each for the intended
 account; neither is evidence of the other's access.
 
+### Render and check
+
 Preview `ai-dlc agents render`, then use `--apply` after reviewing changed files.
-Authored conflicts refuse before changes. `ai-dlc agents render --check` checks
-owned configuration; `ai-dlc project readiness --root .` reports missing tools,
-configuration and credentials without contacting providers.
+Authored conflicts refuse before changes.
+
+- `ai-dlc agents render --check` checks owned configuration.
+- `ai-dlc project readiness --root .` reports missing tools, configuration and
+  credentials without contacting providers.
 
 ## Bind the private vault through machine enrollment
 
@@ -170,6 +223,8 @@ Enrollment is the existing way to select a machine file for ordinary project
 commands. Use an explicitly reviewed profile Git repository and advertised branch
 or tag; inspect the preview's `resolved_commit`. A raw commit ID is not an
 advertised ref. This does not install tools or authenticate accounts.
+
+### Pick or create a profile
 
 If you already have a reviewed portable profile, use its source, `profile_id` and
 ref. For a first local-only setup, create a new Git repository **outside the work
@@ -194,6 +249,8 @@ source is reported `portable=false`; use an approved accessible Git source when
 you need the same profile on another machine. Do not copy credentials or vault
 contents into that profile repository.
 
+### Enroll the machine
+
 From the intended work repository, preview the enrollment, then apply it:
 
 ```sh
@@ -203,6 +260,8 @@ ai-dlc machine enroll /path/to/reviewed-profile \
 ai-dlc machine enroll /path/to/reviewed-profile \
   --profile-id work-profile --machine-id work-laptop --ref reviewed-v1 --apply
 ```
+
+### Add the vault path
 
 Edit **the `machine.path` printed by the result**, preserving its existing settings,
 and add the actual existing vault directory:
@@ -227,6 +286,8 @@ readiness, and project tracker and client choices remain authoritative. No
 `--machine` option is needed after enrollment. Directory presence proves no
 native login, vault write access or service qualification.
 
+### Set the SCM repository
+
 The default GitHub SCM role separately requires `git` and `gh` on PATH. Add or
 update the shared SCM table. Replace `OWNER/REPO` with the actual target code
 repository, not ai-dlc's engine repository or the Jira project.
@@ -240,15 +301,21 @@ Preserve any existing SCM workflow, target branch and receipt settings. A missin
 CLI, a missing or malformed repository setting, and an unauthenticated account
 are different conditions. Readiness checks the first two offline; authenticate
 `gh` for the intended account separately, and keep credentials in that local
-mechanism, never in this table. The `none` deployment selection is inactive and
+mechanism, never in this table.
+
+The `none` deployment selection is inactive and
 needs no deployment tool.
 
 ## Recognize the project in each client
+
+### Claude Code
 
 Claude Code uses `CLAUDE.md`, `.claude/skills` and `.mcp.json`. Open the target
 repository, review its project MCP prompt and use `/mcp` to inspect/authenticate
 selected servers. Remote definitions include Claude's required HTTP type.
 See [Claude MCP documentation](https://code.claude.com/docs/en/mcp).
+
+### Antigravity
 
 Antigravity's documented workspace contract uses `.agents/skills`,
 `.agents/rules` and `.agents/mcp_config.json`; remote entries use `serverUrl`.
@@ -273,8 +340,12 @@ rendering and new hook support are not implemented by this project-only slice.
 
 Record OS and architecture, the exact ai-dlc revision and the installed client
 version. Start a new session in a disposable adopted repository. Verify that the
-agent can identify its selected tracker and spec provider, read its shared
-policy, find a shipped skill and list the intended MCP service's tools.
+agent can:
+
+- identify its selected tracker and spec provider
+- read its shared policy
+- find a shipped skill
+- list the intended MCP service's tools
 
 Inspect harmless context first; ticket publication needs its own reviewed work
 and destination. Confirm another project's account or tracker is not substituted.
@@ -291,11 +362,15 @@ separate and deferred; this setup does not copy the vault or team spaces.
 ## Toolset choices and local notes
 
 Scaffold provider choices come from trusted definitions, independently of the
-language preset. Jira Cloud is selectable; scaffolding alone supplies no account
-identity or credentials, so use its explicit connection setup for the intended
-work site and project. Plane is an unsupported adapter with its own
-[setup runbook](../runbooks/plane-setup.md) and is not a prerequisite for
-GitHub or Jira projects. Selective Confluence work remains deferred.
+language preset.
+
+- Jira Cloud is selectable; scaffolding alone supplies no account identity or
+  credentials, so use its explicit connection setup for the intended work site
+  and project.
+- Plane is an unsupported adapter with its own
+  [setup runbook](../runbooks/plane-setup.md) and is not a prerequisite for
+  GitHub or Jira projects.
+- Selective Confluence work remains deferred.
 
 Copier answers retain selected clients and tracker configuration across updates.
 Omitted options select the GitHub Issues tracker and Claude Code/Codex clients;
@@ -305,6 +380,8 @@ the selected toolset and known limitations. Review conflicts before applying.
 Configure `paths.vault` in the machine layer for Obsidian's existing filesystem
 notes. Readiness requires a real existing directory and reports its optional
 desktop viewer separately. It does not inspect note content, create directories,
-test write permissions or qualify a client session. A provider-local `vault_path`
+test write permissions or qualify a client session.
+
+A provider-local `vault_path`
 does not substitute for the runtime setting. Keep private paths and notes out of
 the shared work repository.
