@@ -2,11 +2,11 @@
 
 ai-dlc links existing tools into four phases; each tool keeps one responsibility.
 
-<div class="dlc-phases">
-<div class="dlc-phase"><b>1 Shape</b><small>Scope, specs, ticket</small></div>
-<div class="dlc-phase"><b>2 Build</b><small>Agent, branch, PR</small></div>
-<div class="dlc-phase"><b>3 Verify</b><small>Checks, review, merge</small></div>
-<div class="dlc-phase"><b>4 Finish</b><small>Merged CI, close ticket</small></div>
+<div class="af-phases">
+<div class="af-phase"><b>1 Shape</b><small>Scope, specs, ticket</small></div>
+<div class="af-phase"><b>2 Build</b><small>Agent, branch, PR</small></div>
+<div class="af-phase"><b>3 Verify</b><small>Checks, review, merge</small></div>
+<div class="af-phase"><b>4 Finish</b><small>Merged CI, close ticket</small></div>
 </div>
 
 | Tool | Responsibility |

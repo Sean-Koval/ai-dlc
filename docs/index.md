@@ -25,7 +25,7 @@ hide:
 
 ## What it does
 
-<div class="af-tools dlc-cols-3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="runbooks/machine-enrollment/"><small>Set up</small><b>A new engineer is productive on day one</b><span>They enroll their laptop from the team's profile at a reviewed tag. They get everyone's runtimes, Claude Code and Codex settings and named credentials, with their own paths and accounts. <code>machine status</code> shows what drifted later.</span></a>
   <a class="af-tool" href="development-workflow/"><small>Finish</small><b>An agent cannot declare victory early</b><span>A developer and their agent take an issue through <code>work start</code> and <code>work pr</code>. <code>work finish</code> refuses until the PR is merged and that merge commit has a passing CI receipt, then closes the issue.</span></a>
   <a class="af-tool" href="workflows/workflow-plugin/"><small>Measure</small><b>A team measures whether its workflow helps</b><span>The maintainer publishes the workflow plugin into the team harness, off in <code>stable</code> and on in <code>candidate</code>. flightdeck compares agent runs with and without it.</span></a>
@@ -107,7 +107,7 @@ ai-dlc project check --required
 
 ## Read next
 
-<div class="af-tools dlc-cols-3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="workflows/get-started/"><small>Set up a repository</small><b>Get started</b><span>A new project, an existing repository, or the engine itself.</span></a>
   <a class="af-tool" href="development-workflow/"><small>Ticket to finish</small><b>Development workflow</b><span>The stages, what each one leaves behind, and the finish gate.</span></a>
   <a class="af-tool" href="workflows/tool-map/"><small>Commands and skills</small><b>Workflow tool map</b><span>Which command, MCP tool or skill each stage uses.</span></a>
