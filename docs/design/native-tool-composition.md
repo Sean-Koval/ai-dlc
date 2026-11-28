@@ -89,3 +89,14 @@ but native OAuth caches may be shared by endpoint. Changing an alias does not
 switch the logged-in account. Inspect/authenticate the intended account in each
 client before using tools. This workflow neither writes global client settings nor
 qualifies Claude, Antigravity, a GUI, a provider API or an OAuth session.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Common provider connections](provider-connections.md) How the common connection
+  service discovers provider resources, saves a reviewed plan and applies it.
+- [Work-computer setup](../workflows/work-computer-setup.md) Install ai-dlc on a
+  work computer and adopt a work repository with its own policy and credentials.
+
+</div>

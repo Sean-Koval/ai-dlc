@@ -75,3 +75,14 @@ The reusable documentation guide linked above owns commands and editorial proces
 Formal behavior remains in the corresponding OpenSpec changes; verified execution
 and remaining live qualification are recorded in
 [documentation workflow verification](https://github.com/Sean-Koval/ai-dlc/blob/main/docs/verification/documentation-workflow.md).
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Local and shared knowledge](local-and-shared-knowledge.md) Where private notes,
+  records and wiki pages live, and which one is the source of truth.
+- [Workflow tool map](../workflows/tool-map.md) The command, MCP tool or skill
+  that each stage of the development workflow uses.
+
+</div>
