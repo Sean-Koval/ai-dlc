@@ -1,0 +1,131 @@
+{
+  "decisions": [
+    {
+      "bound": {
+        "catalog:docs/architecture.md": "788b593066fcd5d1c9eb9ebbc3869971131d3ddb3ea3396bc8b9a6ea48ca8b55",
+        "docs/architecture.md": "d180762ec90f2ed879db60e65997a05c8a7dc9e1f5627fecbefab188b9818c9d"
+      },
+      "outcome": "updated",
+      "reason": "The dlc-table--plain wrapper around the Concern/Owner table is removed, since theme-v20 no longer gives a prose table name rows, and the Source layout table is wrapped in af-table--names to keep them. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/architecture.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/design/local-and-shared-knowledge.md": "dda625604166b9fffe1120b9d4b69a9d919e36a1c66352d8de79c3d718083bab",
+        "docs/design/local-and-shared-knowledge.md": "0035b391ba8f9fb596cfe76b8e5b594f9749be494688b17d351702383486185a"
+      },
+      "outcome": "updated",
+      "reason": "The skill table is wrapped in an af-table--names div so its code names keep phone name rows under theme-v20, where they are opt-in. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/local-and-shared-knowledge.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/design/meeting-transcripts.md": "eff04c1c5871ccddf3577bc8c21ca296fcb00ab96b35aab90e54af5ecbbe1665",
+        "docs/design/meeting-transcripts.md": "d198e732209252b0233ac98e823c89d628bb7d3145239fc1eba3a663627294be"
+      },
+      "outcome": "updated",
+      "reason": "The provider table is wrapped in an af-table--names div so its code names keep phone name rows under theme-v20, where they are opt-in. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/meeting-transcripts.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/design/session-join-key.md": "06116fb1e6d8f52e6807228dbefcb3b30128a2e489ea70eecf257625c07d7cba",
+        "docs/design/session-join-key.md": "cefa901bd9c8422a2a1cb8e2d485a6088e1106aeda690cfb2bc84e310210730e"
+      },
+      "outcome": "updated",
+      "reason": "The key-parts table is wrapped in an af-table--names div so its code names keep phone name rows under theme-v20, where they are opt-in. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/session-join-key.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/migration.md": "c1b9caa801f3290374b6a0d8129a008100852b2a665f2dea55ed3e17b5f4ff39",
+        "docs/migration.md": "5734682d590ca08e63a1bfd7eedd4f24979c87383dcf82436519a2a49ff5e67e"
+      },
+      "outcome": "updated",
+      "reason": "The two Before/After command tables are each wrapped in an af-table--names div so its code names keep phone name rows under theme-v20, where they are opt-in. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/migration.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/runbooks/fde-documents.md": "3886e22dcc9edb0280d9c655787ad64f116bf74c3acdca5069631ce99eada9cb",
+        "docs/runbooks/fde-documents.md": "db0c7f92ca9b1fd1c40db662464714d4919ac2ca94af2de0f2aa571fce2ecafe"
+      },
+      "outcome": "updated",
+      "reason": "The engagement folders table is wrapped in an af-table--names div so its code names keep phone name rows under theme-v20, where they are opt-in. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/runbooks/fde-documents.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/runbooks/release-publication.md": "3580fe6b0df68db7dd7dd55e520bb50b4dcb9ee9132e4e345396d68a4e7d72f8",
+        "docs/runbooks/release-publication.md": "03c403d4c74a7977583529267610d7b5d228fe8225fe70cebe327e02202a71b9"
+      },
+      "outcome": "updated",
+      "reason": "The release assets table is wrapped in an af-table--names div so its code names keep phone name rows under theme-v20, where they are opt-in. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/runbooks/release-publication.md"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/airframe-docs.css": "166edf3688872a11e3908ab64262334c17d8eec2a5a65e967df312c4c6707764"
+      },
+      "outcome": "updated",
+      "reason": "Vendored unmodified from agent-factory theme-v20 by scripts/sync-airframe.sh. theme-v20 makes phone name rows opt-in through the af-table--names wrapper; a bare table lays out on phones as before theme-v19. Allowed theme-refresh maintenance under the ADR 0001 freeze.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/airframe-docs.css"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/airframe-tokens.json": "0635caeeb964da6c9c1ca5375813cb2506566375ac33f0773e3decead0cbe43b"
+      },
+      "outcome": "updated",
+      "reason": "Vendored unmodified from agent-factory theme-v20 by scripts/sync-airframe.sh. Only the release stamp changes; no token is added, renamed or removed and no value changes.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/airframe-tokens.json"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/airframe.css": "a654474a5742513a8fa58500f9abb75abcb2a38e0032d7909375c5473504f703"
+      },
+      "outcome": "updated",
+      "reason": "Vendored unmodified from agent-factory theme-v20 by scripts/sync-airframe.sh. Only the release stamp changes; no token value changes.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/airframe.css"
+    },
+    {
+      "bound": {
+        "catalog:docs/workflows/knowledge-install.md": "63f5100b4ef80c2f10aca89d56a8d4a3ad5fd522274e39e6f8ffebdd7dc721d8",
+        "docs/workflows/knowledge-install.md": "abe38dfa99789cfa2f7dedb04ae8846c74fea1ff139b847be2df0fb1d68cf725"
+      },
+      "outcome": "updated",
+      "reason": "The settings and checks tables are each wrapped in an af-table--names div so its code names keep phone name rows under theme-v20, where they are opt-in. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/workflows/knowledge-install.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/workflows/tool-map.md": "d11334cb57c288aab7b01226790b7cc268a28991b3de5f97a98b9818d80be19e",
+        "docs/workflows/tool-map.md": "97179ddceacbb6e2c4a62b8be8ccf148fe19befd2184f61ba4597f0c5895bf30"
+      },
+      "outcome": "updated",
+      "reason": "The MCP documentation and workspace tools table is wrapped in an af-table--names div so its code names keep phone name rows under theme-v20, where they are opt-in. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/workflows/tool-map.md"
+    },
+    {
+      "bound": {
+        "scripts/sync-airframe.sh": "03654cdf2db8d079288ba8bcb15823a41040f81cc59e215d94098be8a81216ef"
+      },
+      "outcome": "updated",
+      "reason": "CURRENT moves from theme-v19 to theme-v20, the release this repo now vendors. The script is otherwise unchanged.",
+      "reviewer": "Claude (agent)",
+      "target": "scripts/sync-airframe.sh"
+    }
+  ],
+  "schema": 2
+}

@@ -28,10 +28,14 @@ Private note inclusion is never inferred from a link, tag or neighboring file.
 to the vault. Its reviewed publish of a note and the `kb-publish` skill are
 retired (KAN-430).
 
+<div class="af-table--names" markdown>
+
 | Skill | Writes | Never |
 | --- | --- | --- |
 | `daily-note` | `Daily/YYYY-MM-DD.md`, a read-only lane summary, then what moved | Touches a ticket or the wiki |
 | `capture` | `Meetings/` or `Threads/` notes: decisions, actions, knowledge, questions | Stores a raw transcript or files a ticket |
+
+</div>
 
 Capture notes add `origin` (`work` or `home`), `lane` (an epic key) and
 `source: {file | room, sha256}` to the frontmatter below.

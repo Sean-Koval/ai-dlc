@@ -11,12 +11,16 @@ ai-dlc work ID. ai-dlc still captures and exports no traces.
 aidlc1:<tracker>:<work>:<session>
 ```
 
+<div class="af-table--names" markdown>
+
 | Part | Value | Empty when |
 | --- | --- | --- |
 | `aidlc1` | The format version. A new format gets a new prefix. | Never |
 | `tracker` | The bare ticket key, such as `KAN-463`, or an issue number. | The session has no ticket |
 | `work` | The ai-dlc work ID bound to the branch. | No work record is bound to the branch |
 | `session` | The client's session ID, or a generated one. | The key was written outside a session |
+
+</div>
 
 Each non-empty part matches `[A-Za-z0-9._-]{1,100}`, so a key never needs
 quoting. An empty part is an empty string between colons, never an error. For

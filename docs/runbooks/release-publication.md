@@ -8,6 +8,8 @@ the building, verification and upload; nothing is published from a laptop.
 
 ## What a release contains
 
+<div class="af-table--names" markdown>
+
 | Asset | Produced by | Verified how |
 | --- | --- | --- |
 | `ai_dlc-<version>-py3-none-any.whl` | `uv build` | Installed with `--no-deps` after the constraints in the workflow |
@@ -16,6 +18,8 @@ the building, verification and upload; nothing is published from a laptop.
 | `release.sh` | `scripts/release_manifest.py` | Shell assignments naming the wheel and constraints URLs and SHA-256 digests |
 | `bootstrap.sh`, `versions.sh`, `download.sh` | `project-templates/project/` | The standalone installer and its pinned uv, Python and mise digests |
 | `SHA256SUMS` | `sha256sum` in the workflow | Digests of every asset above |
+
+</div>
 
 `release.sh` cannot live inside the wheel it hashes. Release-mode bootstrap keeps
 a copy beside the installed engine, and `ai-dlc project init` or `adopt` writes

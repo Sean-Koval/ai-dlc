@@ -11,23 +11,3 @@
 @media (forced-colors: active) {
   .af-hero__visual > picture > img { box-shadow: none; outline: 1px solid CanvasText; }
 }
-
-/* Name rows (Airframe theme-v19, phones) are for a table whose first column is code names. The theme's test,
-   `td:first-child > code:first-child`, cannot see the words before the code, so a prose cell that only mentions a
-   command ("Closing a ticket ... (`work finish`)") passes it, and a two-column prose table is stacked with its second
-   column under the first. CSS cannot tell the two apart, so the table is named: a `dlc-table--plain` wrapper keeps the
-   table layout it had, with the theme's own cell values. ADR 0001 is accepted and its body is fixed, so its one such
-   table is named by the heading above it. The id in the list also lifts the rule over the theme's selector. */
-@media (max-width: 599px) {
-  .md-typeset :is(.dlc-table--plain table, #what-moved-where + div table, #what-moved-where + table):not([class]) {
-    display: table;
-    > thead { display: table-header-group; }
-    > tbody { display: table-row-group; }
-    tr { display: table-row; border-top: 0; }
-    td { border-top: 1px solid var(--af-line-subtle); padding-top: .75em; }
-    tbody tr:first-child td { border-top: 0; }
-    :is(th, td):first-child { padding-right: 1.4em; }
-    td:first-child { padding-bottom: .75em; }
-    th:first-child { padding-bottom: .6em; border-bottom: 1px solid var(--af-line); color: var(--af-fg-subtle); }
-  }
-}

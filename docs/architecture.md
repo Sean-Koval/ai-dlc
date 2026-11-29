@@ -176,8 +176,6 @@ hangar owns tracker intake for agent jobs; ai-dlc keeps its tracker adapters for
 the local work lifecycle only. Both may touch the same ticket, so each concern has
 one owner:
 
-<div class="dlc-table--plain" markdown>
-
 | Concern | Owner |
 | --- | --- |
 | Starting agent work from a ticket (Jira status or label, GitHub label or Projects column, Slack, schedules) | hangar intake |
@@ -187,8 +185,6 @@ one owner:
 | Closing a ticket after merge with CI-receipt evidence (`work finish`) | ai-dlc, run locally by a person |
 | Creating tickets from reviewed local work (`work publish`) | ai-dlc |
 | Bulk and planning workflows (Projects board setup, tracker migration) | ai-dlc, frozen to bug fixes |
-
-</div>
 
 **Collision rule.** While a hangar job works a ticket, ai-dlc must not move that
 ticket to in-progress. A repository that also uses hangar intake sets
@@ -213,6 +209,8 @@ naming supported trackers.
 
 ## Source layout
 
+<div class="af-table--names" markdown>
+
 | Location under `src/ai_dlc/` | Responsibility |
 | --- | --- |
 | `cli.py`, `mcp_server.py`, `__main__.py` | Public command and MCP entry points |
@@ -227,6 +225,8 @@ naming supported trackers.
 | `config.py`, `contracts.py`, `errors.py`, `provider_definitions.py` | Shared configuration, provider contracts, the result envelope and the exception base |
 | `files.py`, `locking.py`, `toml_edit.py` | Shared filesystem boundaries, locking and comment-preserving TOML edits |
 | `_windows_storage/` | Private native NTFS handle, identity, account/ACL and publication primitives behind the shared filesystem APIs |
+
+</div>
 
 `setup/commands.py` validates the shared POSIX-string, argv and explicit-shell
 command forms before setup and check execution. Windows core storage uses

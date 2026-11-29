@@ -29,6 +29,8 @@ the doctor after project setup.
 The install reads environment variables. On a terminal it asks for a required one
 that is unset; with `--no-input`, or without a terminal, it stops and names it.
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `KNOWLEDGE_REPO` | required | Git URL or local clone of the knowledge repository |
@@ -36,6 +38,8 @@ that is unset; with `--no-input`, or without a terminal, it stops and names it.
 | `TEAM_HARNESS` | required | Harness directory under `harnesses/`, such as `work-default` |
 | `TEAM_HARNESS_CHANNEL` | `stable` | Channel from `channels.yaml` |
 | `KNOWLEDGE_CHECKOUT` | `~/knowledge/<name>` | Where the clone goes |
+
+</div>
 
 The values are written to `knowledge-install.toml` in the ai-dlc configuration
 directory. Only names, paths and URLs are stored. A URL with a password, or a user
@@ -63,6 +67,8 @@ harness you installed before running the install is left in place.
 check: `pass`, `fail`, `skip` or `unverified`. It exits non-zero when any line
 fails. A failing line names the variable or step to fix, never a value.
 
+<div class="af-table--names" markdown>
+
 | Check | Passes when |
 | --- | --- |
 | `prerequisites` | The four tools are on `PATH` |
@@ -74,6 +80,8 @@ fails. A failing line names the variable or step to fix, never a value.
 | `knowledge check` | The clone passes `ai-dlc knowledge check` |
 | `inbox` | `inbox/` exists; the first item is listed |
 | `versions` | The clone's `[format] version` matches ai-dlc's |
+
+</div>
 
 The tracker and wiki checks read `ai-dlc.toml` at `--root`, so run the doctor in
 the work repository. Without that file, both lines are `unverified` and the
