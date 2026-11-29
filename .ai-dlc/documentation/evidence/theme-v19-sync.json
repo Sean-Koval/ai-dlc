@@ -1,0 +1,60 @@
+{
+  "decisions": [
+    {
+      "bound": {
+        "catalog:docs/architecture.md": "788b593066fcd5d1c9eb9ebbc3869971131d3ddb3ea3396bc8b9a6ea48ca8b55",
+        "docs/architecture.md": "5ea7e312fba34fa6929149c5bb027d443409bd2aa625d29f7f1ae52722ce84aa"
+      },
+      "outcome": "updated",
+      "reason": "The Concern/Owner table is wrapped in a dlc-table--plain div so it keeps its two-column layout on phones under theme-v19. No word, row or fact changed.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/architecture.md"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/airframe-docs.css": "b5b8ba559d83b7048d7b463ca72c2b1d2f616bce729542024d934bfe1cba81a7"
+      },
+      "outcome": "updated",
+      "reason": "Vendored unmodified from agent-factory theme-v19 by scripts/sync-airframe.sh. theme-v19 sizes the previous/next footer links, keeps first-column code names whole, turns two- and three-column code-name tables into name rows on phones, adds the scroll hint, af-figure--scroll and the opt-in af-diagram--scroll wrapper, and stacks af-phases under 600px. Allowed theme-refresh maintenance under the ADR 0001 freeze.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/airframe-docs.css"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/airframe-tokens.json": "396f3484e7966df2d8501063909d90b1ae9c8a8cdb12c6f5aeff713a3e4f5700"
+      },
+      "outcome": "updated",
+      "reason": "Vendored unmodified from agent-factory theme-v19 by scripts/sync-airframe.sh. Only the release stamp changes; no token is added, renamed or removed and no value changes.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/airframe-tokens.json"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/airframe.css": "419c22d4cd10af3f391d580457c9df207425b4bfc949a5c682b73e6a11801006"
+      },
+      "outcome": "updated",
+      "reason": "Vendored unmodified from agent-factory theme-v19 by scripts/sync-airframe.sh. The release stamp changes and one @media print block gives a page printed from Night the Day values; no token value changes on screen.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/airframe.css"
+    },
+    {
+      "bound": {
+        "docs/stylesheets/product.css": "91c57872f8746262b619ea12224af84a2222c9793356666de9c81afb4ed73558"
+      },
+      "outcome": "updated",
+      "reason": "The four local .md-footer__* rules and their phone block are removed because theme-v19 ships them. One phone rule is added: a prose table that theme-v19 mistakes for a code-name table (architecture's Concern/Owner table, ADR 0001's What moved where) keeps the table layout it had.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/stylesheets/product.css"
+    },
+    {
+      "bound": {
+        "scripts/sync-airframe.sh": "64cda50ef96914e9ecc4f5758547697d813f56d2f7089fa6bc3ad82ee1930bae"
+      },
+      "outcome": "updated",
+      "reason": "CURRENT moves from theme-v18 to theme-v19, the release this change vendors. The script is otherwise unchanged.",
+      "reviewer": "Claude (agent)",
+      "target": "scripts/sync-airframe.sh"
+    }
+  ],
+  "schema": 2
+}

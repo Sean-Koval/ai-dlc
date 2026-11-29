@@ -12,7 +12,7 @@
 # docs header; overrides/main.html includes it), airframe-footer.html (the shared docs footer, likewise), airframe-icons.svg (sprite), airframe-tokens.json.
 set -eu
 
-CURRENT=theme-v18  # the release this repo vendors; the sync PR that moves it updates this line
+CURRENT=theme-v19  # the release this repo vendors; the sync PR that moves it updates this line
 
 FILES="
 airframe.css            docs/stylesheets/airframe.css
