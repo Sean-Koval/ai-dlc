@@ -13,10 +13,14 @@ The `transcripts` role has two operations, listed in `contracts/README.md`.
 `list_since` returns each transcript's id, title, start time and participants.
 `fetch` returns the same with the text as speaker and timestamp segments.
 
+<div class="af-table--names" markdown>
+
 | Provider | Reads | Transcript id |
 | --- | --- | --- |
 | `zoom` | Cloud recording transcripts (WebVTT) through the Zoom API | Meeting UUID |
 | `google-meet` | Docs named `<meeting> - Transcript` in Drive, exported as text | Drive file id |
+
+</div>
 
 A transcript the token cannot read is skipped, and its id is logged. Swapping
 the platform changes one provider and no skill.

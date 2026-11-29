@@ -209,6 +209,8 @@ naming supported trackers.
 
 ## Source layout
 
+<div class="af-table--names" markdown>
+
 | Location under `src/ai_dlc/` | Responsibility |
 | --- | --- |
 | `cli.py`, `mcp_server.py`, `__main__.py` | Public command and MCP entry points |
@@ -223,6 +225,8 @@ naming supported trackers.
 | `config.py`, `contracts.py`, `errors.py`, `provider_definitions.py` | Shared configuration, provider contracts, the result envelope and the exception base |
 | `files.py`, `locking.py`, `toml_edit.py` | Shared filesystem boundaries, locking and comment-preserving TOML edits |
 | `_windows_storage/` | Private native NTFS handle, identity, account/ACL and publication primitives behind the shared filesystem APIs |
+
+</div>
 
 `setup/commands.py` validates the shared POSIX-string, argv and explicit-shell
 command forms before setup and check execution. Windows core storage uses

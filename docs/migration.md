@@ -380,10 +380,14 @@ The legacy `ai-dlc scaffold` command, its `templates/` assets (packaged as
 `ai_dlc/assets/legacy/`) and the stale root `copier.yml` are removed. `ai-dlc
 scaffold` now prints a pointer and exits with status 2 for one release.
 
+<div class="af-table--names" markdown>
+
 | Before | After |
 | --- | --- |
 | `ai-dlc scaffold --all` or `--provider claude` | `ai-dlc project init PATH` for a new repository, `ai-dlc project adopt PATH` for an existing one |
 | `copier copy gh:Sean-Koval/ai-dlc DEST` | `ai-dlc project init DEST`, which copies the packaged `project-templates/` |
+
+</div>
 
 Repositories already scaffolded keep their copied files, including the
 `quality-gate.sh` and `security-check.sh` hooks; nothing in them is changed.
@@ -395,11 +399,15 @@ skill evaluation moved to [flightdeck](https://github.com/Sean-Koval/flightdeck)
 (ADR 0001). `ai-dlc eval` is now a hidden stub that prints a pointer and exits
 with status 2 for one release.
 
+<div class="af-table--names" markdown>
+
 | Before | After |
 | --- | --- |
 | `ai-dlc eval plan`, `run`, `report`, `image`, `base` | flightdeck's local runner (`runner=local`) and task format |
 | `python scripts/run_skill_evaluation.py` | `claude plugin eval` for skill smoke tests; flightdeck suites for behavior |
 | `evaluations/`, `contracts/evaluation/`, `agents/evaluation*.{toml,json}`, `agents/evaluations/` | ported or archived in flightdeck |
+
+</div>
 
 The last ai-dlc version of all of it is tag `eval-handoff-2026-10`, whose
 `docs/verification/end-to-end-evaluation.md#handoff-to-flightdeck` lists every

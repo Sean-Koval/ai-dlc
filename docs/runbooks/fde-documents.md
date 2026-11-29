@@ -47,6 +47,8 @@ project's reviewed documents, not ai-dlc's portable defaults.
 
 Each engagement contains `_index.md`, `AGENTS.md`, `CLAUDE.md` and seven folders:
 
+<div class="af-table--names" markdown>
+
 | Folder | Initial status | Focus |
 | --- | --- | --- |
 | `01_discover` | ACTIVE | Customer context, stakeholders, workflows and constraints |
@@ -56,6 +58,8 @@ Each engagement contains `_index.md`, `AGENTS.md`, `CLAUDE.md` and seven folders
 | `05_deploy` | PLANNED | Deployment, monitoring and recovery |
 | `06_enable` | PLANNED | User adoption and operator guidance |
 | `07_expand` | PLANNED | Outcomes and further opportunities |
+
+</div>
 
 Every stage's `_index.md` is the local landing page and intended future parent
 for that stage's child deliverables. Store deliverables beside that page. The

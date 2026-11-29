@@ -224,6 +224,8 @@ for the four portable templates; the tracker and finish gates stay authoritative
 
 ??? note "MCP documentation and workspace tools"
 
+    <div class="af-table--names" markdown>
+
     | MCP tool | CLI counterpart | Purpose |
     |---|---|---|
     | `project_docs_impact` | `docs review` | Find mapped documents and unmapped changes for an explicit Git comparison |
@@ -238,6 +240,8 @@ for the four portable templates; the tracker and finish gates stay authoritative
     | `project_workspace_preview` | `project workspace-init` | Preview additive private project navigation; CLI apply explicitly creates files |
     | CLI only | `project workspace-init --shell` | Preview the owned bash, zsh or fish PATH section; `--apply` writes after ownership checks |
     | `project_workspace_check` | `project workspace-check` | Report installation, shell activation, each mount binding and link navigation separately; read-only, native client not assessed |
+
+    </div>
 
 Project-document search and read cover repository files, never private notes;
 the `knowledge_*` tools remain for those. Declare additional Markdown per call
