@@ -88,3 +88,13 @@ the local log. A session ID thus resolves back to its ticket. The MCP tool
 In Python, `ai_dlc.work.session_key.read_session_keys(text)` returns every key in
 a commit message, PR body or trace note. `current_session_key()` reads the key
 from the environment, and `SessionKey.parse` checks a single key.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [ADR 0002](../decisions/0002-jira-work-tracker-and-trace-correlation.md) The
+  decision that gives each session the workflow plugin starts a join key.
+- [Jira Cloud](jira-cloud.md) What the Jira Cloud tracker adapter does and refuses.
+
+</div>

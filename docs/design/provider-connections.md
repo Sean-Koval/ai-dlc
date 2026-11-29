@@ -60,3 +60,14 @@ stood outside the common service has been removed. This does not implement Jira
 lifecycle support, native client login, Confluence or tenant qualification. See
 the bounded
 [specification](https://github.com/Sean-Koval/ai-dlc/blob/main/openspec/changes/archive/2026-09-07-provider-connection-service/specs/provider-connection-service/spec.md).
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Reviewed native connections](native-tool-composition.md) Compose reviewed role
+  bindings into a project's native MCP server list.
+- [Jira Cloud setup](../runbooks/jira-cloud-setup.md) Connect a work repository to
+  its Jira Cloud project with an approved credential and reviewed mappings.
+
+</div>

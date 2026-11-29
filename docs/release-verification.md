@@ -26,16 +26,22 @@ evidence.
 
 ## Outstanding
 
-Outstanding: clean-machine and container walkthroughs of bootstrap and the
-workflow plugin ([#53](https://github.com/Sean-Koval/ai-dlc/issues/53)); live provider
-mutation conformance with enforced egress; and live Jira workflow qualification per #85.
-That Jira record needs `work publish`, a blocked `work finish` before merge and a
-closing `work finish` after merge.
+Outstanding:
 
-Plane is unsupported, so its live qualification is not planned. Package index publication is not planned. Under
-[ADR 0001](decisions/0001-refocus-ai-dlc.md), skill and harness evaluation is
-[flightdeck](https://sean-koval.github.io/flightdeck/)'s and cloud walkthroughs are
-[hangar](https://sean-koval.github.io/hangar/)'s.
+- clean-machine and container walkthroughs of bootstrap and the workflow plugin
+  ([#53](https://github.com/Sean-Koval/ai-dlc/issues/53))
+- live provider mutation conformance with enforced egress
+- live Jira workflow qualification per #85. That Jira record needs
+  `work publish`, a blocked `work finish` before merge and a closing
+  `work finish` after merge.
+
+Not planned, or owned elsewhere:
+
+- Plane is unsupported, so its live qualification is not planned.
+- Package index publication is not planned.
+- Under [ADR 0001](decisions/0001-refocus-ai-dlc.md), skill and harness
+  evaluation is [flightdeck](https://sean-koval.github.io/flightdeck/)'s and
+  cloud walkthroughs are [hangar](https://sean-koval.github.io/hangar/)'s.
 
 The publication and replay below satisfy asset availability, integrity and
 hosted consumer evidence for v0.4.0 only.
@@ -48,6 +54,8 @@ cross-platform checks. Neither record qualifies Jira or Plane.
 
 ## Native Windows core boundary
 
+### What the job covers
+
 The native-core Verify job exercises source code on hosted `windows-2025` with
 locked Python dependencies. Its tests cover core imports, guarded local NTFS
 storage, explicit command execution and a disposable adoption, setup and check
@@ -55,26 +63,49 @@ journey without POSIX shell paths. Native results are uploaded separately as
 `windows-core-results`; they are not a substitute for the five full-check
 receipts.
 
-This job does not qualify Windows 11 desktop setup, PowerShell bootstrap, every
-installation module, ARM64, network shares, corporate policy or Antigravity
-recognition. Native installer work is
+### What it does not qualify
+
+This job does not qualify:
+
+- Windows 11 desktop setup
+- PowerShell bootstrap
+- every installation module
+- ARM64
+- network shares
+- corporate policy
+- Antigravity recognition
+
+Native installer work is
 [#172](https://github.com/Sean-Koval/ai-dlc/issues/172); client and
 cross-machine observations remain [#53](https://github.com/Sean-Koval/ai-dlc/issues/53).
 No Windows support claim can be inferred from local skipped tests.
 
+### Observed native run
+
 On September 26, 2026, [native job 108452747319](https://github.com/Sean-Koval/ai-dlc/actions/runs/36259593343/job/108452747319)
 tested revision `914acb7821bfa1e3938d5f7bdbed0310e4edba64` on Windows Server
-2025, AMD64, Python 3.12.10 and local NTFS: **103 passed, 5 skipped**. Native
-cases exercised process locks, killed-holder recovery, junction substitution,
-sharing violations, staged publication, DACL preservation, and a passing and
-failing adoption journey. The five skips are Unix-only cases; no Windows safety
+2025, AMD64, Python 3.12.10 and local NTFS: **103 passed, 5 skipped**.
+
+Native cases exercised:
+
+- process locks
+- killed-holder recovery
+- junction substitution
+- sharing violations
+- staged publication
+- DACL preservation
+- a passing and failing adoption journey
+
+The five skips are Unix-only cases; no Windows safety
 case was skipped. This is source-level core evidence only.
 
 ## Consumer onboarding boundary
 
 `project onboard` is source-only in this revision; the v0.4.0 assets do not
 contain it even though the package version remains 0.4.0. A consumer must use a
-reviewed source checkout and its printed checkout-specific executable. The
+reviewed source checkout and its printed checkout-specific executable.
+
+The
 planner is read-only: it reports target, platform, shell, clients, enrollment,
 ordered actions, findings and qualification. An actionable plan is not evidence
 that any recommended operation ran.
@@ -86,13 +117,16 @@ actual CLI on macOS 15.3.2 arm64 against a disposable target with a separate
 temporary HOME/XDG account. The target selected only the Antigravity client
 capability and the generic preset; the experiment did not launch Antigravity.
 
-The fresh plan exited 1 with a missing target-check finding and matched the
-adoption preview arguments. Preview and apply preserved an authored
-`acceptance.py`; render and setup succeeded. After adding that target-owned
-check, the new plan exited 0 while retaining `qualification: not-assessed`. The
-target check passed, failed after its expected behavior was changed, and passed
-after restoration. All three target-required checks then passed against clean
-fixture commit `92b86689f427bd638e032e00bf436b087c1a0273`.
+- The fresh plan exited 1 with a missing target-check finding and matched the
+  adoption preview arguments.
+- Preview and apply preserved an authored `acceptance.py`; render and setup
+  succeeded.
+- After adding that target-owned check, the new plan exited 0 while retaining
+  `qualification: not-assessed`.
+- The target check passed, failed after its expected behavior was changed, and
+  passed after restoration.
+- All three target-required checks then passed against clean fixture commit
+  `92b86689f427bd638e032e00bf436b087c1a0273`.
 
 The scripted baseline used 18 command invocations and completed in 11.921
 seconds. These timings exclude source installation and human review. This
@@ -100,6 +134,8 @@ observation does not establish clean-machine installation, Linux execution,
 Windows desktop setup, or native client recognition.
 
 ## Effective environment report boundary
+
+### What the fixtures do and do not show
 
 The opt-in status export/compare and offline doctor report are source-only
 additions. Installation metadata does not establish imported engine bytes,
@@ -113,20 +149,26 @@ cross-machine replication or Windows desktop setup; that observation work
 remains #53, and the paid comparison
 [#138](https://github.com/Sean-Koval/ai-dlc/issues/138) is pending.
 
+### Observed fixture journey
+
 On September 26, 2026, clean source revision
 `6155c2c9c8a50fd32cf4b0359912a37cad6d9c32` completed a thirteen-command CLI
 fixture journey on macOS. It used two isolated homes and paths with spaces and
 Unicode. Export and both offline doctor modes retained matching identities and
 excluded private commands.
 
-Changing the declared Python pin produced blocking drift, and both comparisons
-correctly exited 1 because required provenance remained incomplete. Unknown
-fields and extra arguments were refused without echoing private sentinels, and
-the process and network guards recorded no forbidden attempt. The observations
+- Changing the declared Python pin produced blocking drift, and both comparisons
+  correctly exited 1 because required provenance remained incomplete.
+- Unknown fields and extra arguments were refused without echoing private
+  sentinels, and the process and network guards recorded no forbidden attempt.
+
+The observations
 cover fixture homes on one machine, not teammate machines, Windows execution or
 authenticated tools.
 
 ## Published v0.4.0 evidence — September 14, 2026
+
+### Delivery and publication
 
 The release implementation was delivered in
 [PR #88](https://github.com/Sean-Koval/ai-dlc/pull/88), merged September 13 at
@@ -150,16 +192,29 @@ passed package checks, build and constrained wheel installation.
 [Main Verify run 34809148728](https://github.com/Sean-Koval/ai-dlc/actions/runs/34809148728)
 passed all five jobs at the same source commit.
 
-Eight assets were published: `ai_dlc-0.4.0-py3-none-any.whl`,
-`ai_dlc-0.4.0.tar.gz`, `requirements.txt`, `release.sh`, `bootstrap.sh`,
-`versions.sh`, `download.sh`, and `SHA256SUMS`. An independent download verified
-all seven entries in `SHA256SUMS`. The manifest binds these SHA-256 digests.
+### Published assets
+
+Eight assets were published:
+
+- `ai_dlc-0.4.0-py3-none-any.whl`
+- `ai_dlc-0.4.0.tar.gz`
+- `requirements.txt`
+- `release.sh`
+- `bootstrap.sh`
+- `versions.sh`
+- `download.sh`
+- `SHA256SUMS`
+
+An independent download verified all seven entries in `SHA256SUMS`. The manifest
+binds these SHA-256 digests.
 
 | Asset | SHA-256 |
 | --- | --- |
 | Wheel | `246c6322c219921542fa31bd9529be0ea8578787dc90cc52ae86313e1e6906de` |
 | Hashed constraints | `1287f22a7b96b8b13112b23bb8cfcfcd51831badfcc906c1df2ebfb4ac1ab26a` |
 | Manifest | `40270bf873fa9b4355f01b9ac69c2b18f651883097019bf7f78d84c0712d4ae1` |
+
+### First consumer jobs and failed attempts
 
 The consumer logs establish only the following:
 
@@ -202,18 +257,28 @@ tag was replaced.
 | [Linux ARM64, Ubuntu 24.04](https://github.com/Sean-Koval/ai-dlc/actions/runs/34810567728/job/103870914640) | `20260907.118.1` | `aa834101d329d171297ac38013f483db4b520cc1` |
 | [macOS 15 ARM64](https://github.com/Sean-Koval/ai-dlc/actions/runs/34810567728/job/103870914686) | `20260907.0337.1` | `14f3c441189472d9584991d80cfcd683b78ce664` |
 
-Every job downloaded the release bootstrap assets from GitHub, verified all four
-shell-file digests, installed the hash-bound wheel and constraints, and
-initialized the seed. The released engine reported `release_manifest: included`
-when generating the Python demo, and the byte comparison passed. The demo's
-release-mode bootstrap completed, its Git fixture was committed, and
+Every job:
+
+- downloaded the release bootstrap assets from GitHub
+- verified all four shell-file digests
+- installed the hash-bound wheel and constraints
+- initialized the seed
+
+The released engine reported `release_manifest: included` when generating the
+Python demo, and the byte comparison passed. The demo's release-mode bootstrap
+completed, its Git fixture was committed, and
 `ai-dlc project check --required --target github-actions` passed `generated`,
 `work-records` and `language-check`. All three receipts reported
 `engine_version: 0.4.0` and `dirty: false`.
 
-This satisfies verified asset publication, published-asset installation on the
-three hosted platforms, manifest propagation, and generated Python project
-bootstrap and check evidence. A hosted runner with preinstalled tools is not a
+This satisfies:
+
+- verified asset publication
+- published-asset installation on the three hosted platforms
+- manifest propagation
+- generated Python project bootstrap and check evidence
+
+A hosted runner with preinstalled tools is not a
 factory-clean machine or container. Live provider mutation and deployment
 qualification remain [outstanding](#outstanding).
 
@@ -221,10 +286,14 @@ qualification remain [outstanding](#outstanding).
 
 The [release runbook](runbooks/release-publication.md) describes publication. A
 `v<version>` tag runs the `Release` workflow, which refuses a tag that does not
-match `pyproject.toml`. It runs the required checks, builds the wheel and locked
-hashed constraints, and verifies wheel installation and scaffolding. It then
-writes the hash-bound `release.sh`, publishes the assets with the bootstrap
-scripts and `SHA256SUMS`, and installs from them on three hosted runners.
+match `pyproject.toml`. It then:
+
+1. runs the required checks
+2. builds the wheel and locked hashed constraints
+3. verifies wheel installation and scaffolding
+4. writes the hash-bound `release.sh`
+5. publishes the assets with the bootstrap scripts and `SHA256SUMS`
+6. installs from them on three hosted runners
 
 Release-mode bootstrap keeps `release.sh` beside the installed engine, and
 `project init` or `adopt` writes it into generated projects as
@@ -242,7 +311,7 @@ macOS 15.3.2 on Apple silicon) used a fresh bootstrap home and `HOME`. The
   `SHA256SUMS`. A consumer directory downloaded the four shell files and the
   checksum list and verified them (`shasum -a 256 -c`: four `OK`).
 - With only `ai-dlc.toml` (`schema = 4`) beside them, `sh scripts/bootstrap.sh`
-  downloaded uv, managed Python 3.12.11 and mise at their pinned digests,
+  downloaded uv, managed Python 3.12.11 and mise at their pinned digests. It
   downloaded and verified the wheel and constraints, installed the engine, and
   completed project setup. The first attempt had failed because setup activated
   mise against an absent `.mise.toml`; setup now activates tools only when the
@@ -272,7 +341,9 @@ active. Their requirements entered the specification baseline as
 
 Archiving records obligations, not qualification. A baseline requirement states
 what the system SHALL do; the evidence for what was actually proven stays in this
-document and in `verification/`. Nothing outstanding became satisfied. Each
+document and in `verification/`. Nothing outstanding became satisfied.
+
+Each
 archived task list keeps its unperformed steps under an explicit "Deferred live
 qualification — not delivered" heading. The requirements themselves say that
 fixture tests are not live platform verification.

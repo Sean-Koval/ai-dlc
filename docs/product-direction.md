@@ -59,12 +59,16 @@ into ai-dlc's personal tracker. Keep Obsidian private; Confluence publication is
 
 ## Responsibilities and replaceability
 
+<div class="af-table--stack" markdown>
+
 | Part | Stable responsibility | Implemented foundation | Qualification or proposed follow-on |
 | --- | --- | --- | --- |
 | Environment | Reproduce tools and local bindings | Bootstrap, enrollment, project setup and connected readiness | Qualify selected machine and installed clients |
 | Integrations | Connect capabilities to selected systems | Provider metadata, contracts and scoped onboarding | Qualify actual selected provider deployments |
 | Harness support | Author one optional workflow plugin; render managed sections into developer repos | The workflow plugin and its Codex form ([#191](https://github.com/Sean-Koval/ai-dlc/issues/191)–[#193](https://github.com/Sean-Koval/ai-dlc/issues/193), shipped); managed client guidance and pinned bundles | The team harness pins the plugin ([hangar#139](https://github.com/Sean-Koval/hangar/issues/139)); flightdeck compares runs with and without it |
 | Workflows | Guide decisions and handoffs | Product shaping, traceability and optional Design PM guidance | Bug fixes only while frozen |
+
+</div>
 
 Evaluation of harnesses and guidance is not an ai-dlc responsibility: flightdeck
 owns it. Required checks and finish gates still establish delivery evidence.
@@ -121,12 +125,16 @@ The last release is v0.4.0 (September 14, 2026); the
 [changelog](https://github.com/Sean-Koval/ai-dlc/blob/main/CHANGELOG.md) lists later
 changes. Release-tracking issue #17 was cancelled as not planned.
 
-## Navigation
+## Next
+
+<div class="af-next" markdown>
 
 - [ADR 0001: the scope freeze and in-scope list](decisions/0001-refocus-ai-dlc.md)
 - [Roadmap](roadmap.md)
 - [Current architecture](architecture.md)
 - [Migration notes](migration.md)
 - [Actual release evidence](release-verification.md)
+
+</div>
 
 Earlier plans are in git history and `openspec/changes/archive/`.
