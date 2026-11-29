@@ -12,14 +12,22 @@
   .af-hero__visual > picture > img { box-shadow: none; outline: 1px solid CanvasText; }
 }
 
-/* Previous / next links at the foot of a page (navigation.footer): each takes half the row so a title such as
-   "Get started" is not cut to "Get …"; next sits at the trailing edge. Airframe theme-v18 does not size these
-   links, so the rule stays here. On phones the theme hides the previous title, so that link is only its arrow
-   and the next title takes the rest of the row. */
-.md-footer__link { flex: 1 1 50%; min-width: 0; }
-.md-footer__link--next { justify-content: flex-end; }
-.md-footer__title { flex-grow: 0; max-width: 100%; }
-@media (max-width: 44.98em) {
-  .md-footer__link--prev { flex: 0 0 auto; }
-  .md-footer__link--next { flex-basis: 0; }
+/* Name rows (Airframe theme-v19, phones) are for a table whose first column is code names. The theme's test,
+   `td:first-child > code:first-child`, cannot see the words before the code, so a prose cell that only mentions a
+   command ("Closing a ticket ... (`work finish`)") passes it, and a two-column prose table is stacked with its second
+   column under the first. CSS cannot tell the two apart, so the table is named: a `dlc-table--plain` wrapper keeps the
+   table layout it had, with the theme's own cell values. ADR 0001 is accepted and its body is fixed, so its one such
+   table is named by the heading above it. The id in the list also lifts the rule over the theme's selector. */
+@media (max-width: 599px) {
+  .md-typeset :is(.dlc-table--plain table, #what-moved-where + div table, #what-moved-where + table):not([class]) {
+    display: table;
+    > thead { display: table-header-group; }
+    > tbody { display: table-row-group; }
+    tr { display: table-row; border-top: 0; }
+    td { border-top: 1px solid var(--af-line-subtle); padding-top: .75em; }
+    tbody tr:first-child td { border-top: 0; }
+    :is(th, td):first-child { padding-right: 1.4em; }
+    td:first-child { padding-bottom: .75em; }
+    th:first-child { padding-bottom: .6em; border-bottom: 1px solid var(--af-line); color: var(--af-fg-subtle); }
+  }
 }

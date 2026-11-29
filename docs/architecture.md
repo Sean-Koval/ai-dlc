@@ -176,6 +176,8 @@ hangar owns tracker intake for agent jobs; ai-dlc keeps its tracker adapters for
 the local work lifecycle only. Both may touch the same ticket, so each concern has
 one owner:
 
+<div class="dlc-table--plain" markdown>
+
 | Concern | Owner |
 | --- | --- |
 | Starting agent work from a ticket (Jira status or label, GitHub label or Projects column, Slack, schedules) | hangar intake |
@@ -185,6 +187,8 @@ one owner:
 | Closing a ticket after merge with CI-receipt evidence (`work finish`) | ai-dlc, run locally by a person |
 | Creating tickets from reviewed local work (`work publish`) | ai-dlc |
 | Bulk and planning workflows (Projects board setup, tracker migration) | ai-dlc, frozen to bug fixes |
+
+</div>
 
 **Collision rule.** While a hangar job works a ticket, ai-dlc must not move that
 ticket to in-progress. A repository that also uses hangar intake sets
