@@ -12,23 +12,23 @@
     {
       "bound": {
         "catalog:docs/architecture.md": "788b593066fcd5d1c9eb9ebbc3869971131d3ddb3ea3396bc8b9a6ea48ca8b55",
-        "docs/architecture.md": "7d5fed191dd2d9e0948da42f00ebf024d2fa47bbe2c3a2e89e6b32bb1a1cdc02",
+        "docs/architecture.md": "d180762ec90f2ed879db60e65997a05c8a7dc9e1f5627fecbefab188b9818c9d",
         "src/ai_dlc/documentation/knowledge_check.py": "d8277b3463c314ec4e158be644e3a37100e2d1fd721c004d50e4a57613a61069"
       },
       "outcome": "reviewed-no-change",
-      "reason": "KAN-524 follow-up: readable_in compares the declared project; no package or entry point moves.",
-      "reviewer": "Claude (agent)",
+      "reason": "Main wrapped the source layout table for display. The customer read filter remains inside the existing knowledge package and keeps its entry points.",
+      "reviewer": "Codex (agent)",
       "target": "docs/architecture.md"
     },
     {
       "bound": {
         "catalog:docs/design/local-and-shared-knowledge.md": "dda625604166b9fffe1120b9d4b69a9d919e36a1c66352d8de79c3d718083bab",
-        "docs/design/local-and-shared-knowledge.md": "268ea6dedbbc5c759743c066dbf64024265acac3b800eef2ac6d5c365948767e",
+        "docs/design/local-and-shared-knowledge.md": "0035b391ba8f9fb596cfe76b8e5b594f9749be494688b17d351702383486185a",
         "src/ai_dlc/documentation/knowledge_check.py": "d8277b3463c314ec4e158be644e3a37100e2d1fd721c004d50e4a57613a61069"
       },
       "outcome": "reviewed-no-change",
-      "reason": "KAN-524 follow-up: the page does not describe the customer boundary, which the customer runbook and ADR 0007 own.",
-      "reviewer": "Claude (agent)",
+      "reason": "Main wrapped the skill table for display. Its local capture and publication rules still hold. The customer runbook describes which project a customer repository may read.",
+      "reviewer": "Codex (agent)",
       "target": "docs/design/local-and-shared-knowledge.md"
     },
     {
