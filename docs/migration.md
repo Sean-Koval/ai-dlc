@@ -5,16 +5,25 @@ and know which commands and adapters this release removed.
 
 ## Install and profile
 
-Before selecting the Python entry point, inventory existing aliases, shell
-functions, PATH entries and installed `ai-dlc`/`ai-dlc-cli` binaries. Confirm
-both aliases resolve to the intended executable after installation. Keep a
-rollback copy of obsolete Rust binaries until migration fixtures prove the
-supported behavior.
+### Replace an older install
 
-Schema 4 separates portable project configuration from machine bindings. Review
-old provider selections and credentials; migrate secret values to environment
-variables and select `scm.repository` explicitly. Machine-specific vault paths
-and account settings belong in machine configuration.
+- Before selecting the Python entry point, inventory existing aliases, shell
+  functions, PATH entries and installed `ai-dlc`/`ai-dlc-cli` binaries.
+- Confirm both aliases resolve to the intended executable after installation.
+- Keep a rollback copy of obsolete Rust binaries until migration fixtures prove
+  the supported behavior.
+
+### Move configuration to schema 4
+
+Schema 4 separates portable project configuration from machine bindings.
+
+- Review old provider selections and credentials.
+- Migrate secret values to environment variables and select `scm.repository`
+  explicitly.
+- Machine-specific vault paths and account settings belong in machine
+  configuration.
+
+### Move a personal profile
 
 For a personal profile such as `profiles/sean.toml`, create a separate private
 profile repository and move the portable choices into its canonical
@@ -37,20 +46,28 @@ The legacy preview can materialize an inactive cache, but does not change active
 enrollment, client configuration, or package state. Its lock pins the resolved
 commit when applied.
 
-For an immutable tag or ref, enroll that same ref on each additional machine;
-`ai-dlc machine sync` is then idempotent. For a movable branch, `sync` previews
-later changes and `sync --apply` activates a verified candidate. To move between
-immutable tags, reenroll with the new ref. Edit each machine binding
-independently. Keep every credential value in a password manager or
-keychain; neither ai-dlc files nor `.env` files are a credential store.
+### Add machines and update
+
+- For an immutable tag or ref, enroll that same ref on each additional machine;
+  `ai-dlc machine sync` is then idempotent. To move between immutable tags,
+  reenroll with the new ref.
+- For a movable branch, `sync` previews later changes and `sync --apply`
+  activates a verified candidate.
+
+Edit each machine binding independently. Keep every credential value in a
+password manager or keychain; neither ai-dlc files nor `.env` files are a
+credential store.
 
 ## Providers and projects
 
-Initialize the specification provider (OpenSpec by default), review existing
-formal specs, and link them to work. Configure the personal knowledge provider
-(Obsidian by default) with the intended vault and validate access. Keep
-architecture, rationale, decisions and runbooks in the repository rather than
-copying them into the vault.
+- Initialize the specification provider (OpenSpec by default), review existing
+  formal specs, and link them to work.
+- Configure the personal knowledge provider (Obsidian by default) with the
+  intended vault and validate access.
+- Keep architecture, rationale, decisions and runbooks in the repository rather
+  than copying them into the vault.
+
+### Adopt or upgrade a project
 
 Adopting an existing project previews changes and reports path conflicts;
 resolve user-authored docs and config before adoption rather than overwriting
@@ -58,12 +75,18 @@ them. For upgrades, preserve Copier answers and the original Git release.
 Bundled local-source adoption is a development fallback; use the versioned
 template source for released projects.
 
+### Rebind provider roles
+
 The all-work `project rebind` command remains available for provider-role
 changes. Existing work retains its old provider until explicitly mapped, and an
-apply refuses affected work without replacement artifact mappings. TOML mappings
+apply refuses affected work without replacement artifact mappings.
+
+TOML mappings
 use work IDs as tables and artifact kinds as keys, for example `[work-123]` with
 `tracker = "NEW-42"`. PR and branch references must both be mapped when both
 exist. Review old and replacement artifacts before applying.
+
+### What this release does not migrate
 
 No Jira, Figma, Windows, hosted orchestration, Obsidian create/attach, or
 provider-discovery migration is provided by this release. Local CLI and MCP
@@ -72,9 +95,11 @@ execution remain the current control plane.
 ## Tracker default and selected-work migration
 
 Use `project tracker-migrate` when changing only the default tracker or moving a
-selected subset of work. First configure the destination under a distinct
-`[providers.ALIAS]` entry using the provider's setup process. Keep the old alias
-and its identity settings. The destination must resolve to an available tracker
+selected subset of work.
+
+First configure the destination under a distinct `[providers.ALIAS]` entry using
+the provider's setup process. Keep the old alias and its identity settings. The
+destination must resolve to an available tracker
 adapter; a default switch alone does not qualify its live service access.
 
 1. Preview a default-only switch and save the exact plan:
@@ -99,6 +124,8 @@ adapter; a default switch alone does not qualify its live service access.
    ai-dlc project tracker-migrate --apply-plan .ai-dlc/local/default-move.json
    ```
 
+### What a preview shows
+
 A default-only preview shows the project default change and the records whose
 current providers and fingerprints need freezing. Work with an explicit provider
 mapping stays byte-for-byte unchanged, and a partial mapping such as
@@ -108,11 +135,14 @@ are refused.
 
 For selected work, the adapter reads each requested target, verifies its
 configured project or repository identity, and returns its canonical ID and URL.
-Different references resolving to the same ticket are refused. Previews label
-the source as local-records-only: remote state, comments, attachments and
-remote-only issues remain unknown. Selected work must be reviewed. Only its
-tracker provider, fingerprint and ticket reference move; everything else stays
-unchanged.
+Different references resolving to the same ticket are refused.
+
+Previews label the source as local-records-only: remote state, comments,
+attachments and remote-only issues remain unknown. Selected work must be
+reviewed. Only its tracker provider, fingerprint and ticket reference move;
+everything else stays unchanged.
+
+### Save and apply a plan
 
 Omit `--save-plan` for a read-only preview printed to the terminal. Saving a plan
 creates a new JSON file under ignored `.ai-dlc/local`; it never replaces an
@@ -121,13 +151,21 @@ existing file. Supply `--root PROJECT` when operating elsewhere, and the same
 runtime settings enter the plan, never machine settings, paths, credentials or
 account data.
 
-Apply checks the plan digest, project identity, the config and work-file
-snapshot, runtime identity and fresh target reads under the project write lock.
+Apply checks these under the project write lock:
+
+- the plan digest
+- project identity
+- the config and work-file snapshot
+- runtime identity
+- fresh target reads
+
 Any change to a work file, provider identity or target requires a fresh
 preview. No command here creates, closes, transitions or otherwise modifies
 remote tickets; optional remote creation is the separate reviewed step below.
 
 ## Interrupted tracker migration recovery
+
+### What ai-dlc records
 
 Before the first target write, ai-dlc durably writes
 `.ai-dlc/migrations/OPERATION_ID.json`. It holds the exact plan, provenance, and
@@ -135,10 +173,14 @@ base64-encoded original and proposed bytes for each changed local file. A
 separate immutable `OPERATION_ID.result.json` records `applied`, `rolled-back`,
 or `recovery-required`. Keep both as reviewable migration evidence.
 
+### What can go wrong
+
 The project lock serializes cooperating ai-dlc writers; arbitrary editors do not
 participate in it. Writes and rollback use file descriptors bound to the
 original inode and never replace a pathname or roll back over a detected
-authored replacement. Because writes are in place, a crash can leave partial
+authored replacement.
+
+Because writes are in place, a crash can leave partial
 bytes; this is not an atomic transaction. Unknown bytes are retained for human
 reconciliation.
 
@@ -147,6 +189,8 @@ complete contents remain known. A partial write, authored replacement,
 interruption, or missing result event leaves recovery evidence and blocks
 further migrations. Apply exits unsuccessfully for a rolled-back or
 recovery-required result.
+
+### Recover by hand
 
 1. Inspect without writing target files:
    ```sh
@@ -165,9 +209,14 @@ recovery-required result.
 
 Resolve verifies that every affected file matches the same known side and
 records `OPERATION_ID.recovered.json`; it does not modify project or work files.
-An all-original restoration records `rolled-back`; an all-proposed restoration
-records `applied`. A corrupt initial receipt cannot drive automated recovery;
+
+- An all-original restoration records `rolled-back`.
+- An all-proposed restoration records `applied`.
+
+A corrupt initial receipt cannot drive automated recovery;
 reconcile the project from reviewed copies first.
+
+### Plane targets
 
 Plane existing targets must satisfy its exact ai-dlc correlation and scoped
 external identity contract. Ordinary native-created Plane items without that
@@ -177,7 +226,9 @@ from a URL.
 ## Optional reviewed target creation
 
 Use this only when the selected work needs a new destination issue. Configure the
-target alias first. The source is explicitly local records: current title,
+target alias first.
+
+The source is explicitly local records: current title,
 scope, acceptance and traceability are rendered from reviewed work files. No
 source service is read, so remote status, history, comments, attachments and
 unrecorded issues are not imported. This is not a Jira migration or a
@@ -201,6 +252,8 @@ full-history importer.
    ai-dlc project tracker-migrate --apply-plan .ai-dlc/local/resolved-move.json
    ```
 
+### Plans, retries and retained targets
+
 Use the same `--root` and, if selected, `--machine` override for all steps.
 Saved files are exclusive: choose a new output filename to retain a prior plan.
 A failure saving the resolved output still reports known retained targets and
@@ -213,7 +266,9 @@ the saved intent and local journal; deleting state, changing roots or accounts,
 or starting a new creation intent is not a safe retry.
 
 Pending or uncertain operations only search and read on retry. Invisible
-correlation after an interruption never authorizes another create. The result
+correlation after an interruption never authorizes another create.
+
+The result
 separates freshly verified targets from `retained_targets`: known references
 that may currently fail read-back and are recovery evidence, not completion
 proof. Created issues are retained after local rollback; a closed or cancelled
@@ -235,18 +290,27 @@ example profiles no longer select Linear or reference `LINEAR_API_KEY`. Existing
 projects keep the tracker their own `ai-dlc.toml` selects: project configuration
 wins over the base profile, and `copier update` keeps recorded answers.
 
-The Linear adapter, its guided connection (`provider connect linear`, the
-`--organization` and `--team` flags), `project rebind --connection-plan`, the
-Linear conformance target and the `linear` module are removed. A configuration
-whose tracker resolves to `linear` now receives a typed refusal (exit status 2)
-from `work start`, `work publish`, `work finish`, `provider connect`, `project
-init`/`adopt` and `project sync`. `doctor` reports it as a configuration gap:
+### What was removed
+
+These are removed:
+
+- the Linear adapter
+- its guided connection (`provider connect linear`, the `--organization` and
+  `--team` flags)
+- `project rebind --connection-plan`
+- the Linear conformance target
+- the `linear` module
+
+A configuration whose tracker resolves to `linear` now receives a typed refusal
+(exit status 2) from `work start`, `work publish`, `work finish`,
+`provider connect`, `project init`/`adopt` and `project sync`. `doctor` reports
+it as a configuration gap:
 
 ```text
 Error: The Linear tracker adapter was removed after ai-dlc 0.4.0; select github-issues or jira-cloud, or run `ai-dlc project tracker-migrate` from ai-dlc 0.4.0 to move Linear-bound work first
 ```
 
-To move off Linear:
+### Move off Linear
 
 1. Configure the destination under its own alias, for example
    `[providers.github-issues]` with `repository = "OWNER/REPO"`, and select it with
@@ -261,10 +325,16 @@ To move off Linear:
    valid history after `[providers.linear]` is deleted; only mutating commands on
    them refuse.
 
-The Plane adapter remains shipped but unsupported and unqualified. `project init`
-and `project adopt` refuse `--tracker plane` unless `--allow-unsupported` is also
-passed; existing Plane projects keep working and `project sync` accepts their
-recorded answers. `doctor` lists the selection under `provider_support` as
+### Plane and hangar intake
+
+The Plane adapter remains shipped but unsupported and unqualified.
+
+- `project init` and `project adopt` refuse `--tracker plane` unless
+  `--allow-unsupported` is also passed.
+- Existing Plane projects keep working and `project sync` accepts their recorded
+  answers.
+
+`doctor` lists the selection under `provider_support` as
 `unsupported, unqualified`.
 
 Repositories whose agent jobs start through hangar intake can set `[work]
@@ -272,6 +342,8 @@ tracker_writes = "finish-only"` so `work start` does not move the ticket; see th
 [tracker boundary](architecture.md#tracker-boundary-with-hangar).
 
 ## Execution targets and client hook versions
+
+### Removed targets
 
 `project setup --target` and `doctor --target` accept `local` and `github-actions`
 only. The `devcontainer`, `codex-cloud` and `claude-cloud` targets were removed under
@@ -283,11 +355,19 @@ local target.
 Python callers of `render_agents` or `render_windows` must drop the unused
 `target=` argument; there is no published API contract for it.
 
+### Hook version floor
+
 Required hooks now check a minimum client version instead of an exact fixture
-version. Set `[agents.clients.<client>] version` to the installed CLI version. Any
-version at or above the floor (`claude-code` 2.1.0, `codex` 0.151.0) renders. A lower
-one refuses with `requires <client> >= <floor>`; an unset version renders with a
-warning. `agents/capabilities.toml` is schema 2 and has no `target` key.
+version. Set `[agents.clients.<client>] version` to the installed CLI version.
+
+- Any version at or above the floor (`claude-code` 2.1.0, `codex` 0.151.0)
+  renders.
+- A lower one refuses with `requires <client> >= <floor>`.
+- An unset version renders with a warning.
+
+`agents/capabilities.toml` is schema 2 and has no `target` key.
+
+### Pinned client versions
 
 The module catalog now pins `claude-code` 2.1.296 and `codex` 0.162.1, matching
 hangar's `harnesses.lock.yaml`. `ai-dlc setup plan` previews and `ai-dlc setup apply`
@@ -300,10 +380,14 @@ The legacy `ai-dlc scaffold` command, its `templates/` assets (packaged as
 `ai_dlc/assets/legacy/`) and the stale root `copier.yml` are removed. `ai-dlc
 scaffold` now prints a pointer and exits with status 2 for one release.
 
+<div class="af-table--names" markdown>
+
 | Before | After |
 | --- | --- |
 | `ai-dlc scaffold --all` or `--provider claude` | `ai-dlc project init PATH` for a new repository, `ai-dlc project adopt PATH` for an existing one |
 | `copier copy gh:Sean-Koval/ai-dlc DEST` | `ai-dlc project init DEST`, which copies the packaged `project-templates/` |
+
+</div>
 
 Repositories already scaffolded keep their copied files, including the
 `quality-gate.sh` and `security-check.sh` hooks; nothing in them is changed.
@@ -315,11 +399,15 @@ skill evaluation moved to [flightdeck](https://github.com/Sean-Koval/flightdeck)
 (ADR 0001). `ai-dlc eval` is now a hidden stub that prints a pointer and exits
 with status 2 for one release.
 
+<div class="af-table--names" markdown>
+
 | Before | After |
 | --- | --- |
 | `ai-dlc eval plan`, `run`, `report`, `image`, `base` | flightdeck's local runner (`runner=local`) and task format |
 | `python scripts/run_skill_evaluation.py` | `claude plugin eval` for skill smoke tests; flightdeck suites for behavior |
 | `evaluations/`, `contracts/evaluation/`, `agents/evaluation*.{toml,json}`, `agents/evaluations/` | ported or archived in flightdeck |
+
+</div>
 
 The last ai-dlc version of all of it is tag `eval-handoff-2026-10`, whose
 `docs/verification/end-to-end-evaluation.md#handoff-to-flightdeck` lists every

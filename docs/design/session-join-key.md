@@ -11,12 +11,16 @@ ai-dlc work ID. ai-dlc still captures and exports no traces.
 aidlc1:<tracker>:<work>:<session>
 ```
 
+<div class="af-table--names" markdown>
+
 | Part | Value | Empty when |
 | --- | --- | --- |
 | `aidlc1` | The format version. A new format gets a new prefix. | Never |
 | `tracker` | The bare ticket key, such as `KAN-463`, or an issue number. | The session has no ticket |
 | `work` | The ai-dlc work ID bound to the branch. | No work record is bound to the branch |
 | `session` | The client's session ID, or a generated one. | The key was written outside a session |
+
+</div>
 
 Each non-empty part matches `[A-Za-z0-9._-]{1,100}`, so a key never needs
 quoting. An empty part is an empty string between colons, never an error. For
@@ -88,3 +92,13 @@ the local log. A session ID thus resolves back to its ticket. The MCP tool
 In Python, `ai_dlc.work.session_key.read_session_keys(text)` returns every key in
 a commit message, PR body or trace note. `current_session_key()` reads the key
 from the environment, and `SessionKey.parse` checks a single key.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [ADR 0002](../decisions/0002-jira-work-tracker-and-trace-correlation.md) The
+  decision that gives each session the workflow plugin starts a join key.
+- [Jira Cloud](jira-cloud.md) What the Jira Cloud tracker adapter does and refuses.
+
+</div>

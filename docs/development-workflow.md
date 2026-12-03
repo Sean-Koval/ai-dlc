@@ -14,8 +14,8 @@ handoff from an approved design to code.
 
 ## Workflow at a glance
 
-<div class="dlc-phases">
-<div class="dlc-phase">
+<div class="af-phases">
+<div class="af-phase">
 <b>Shape</b>
 <small>Scope, specs, ticket</small>
 <ol>
@@ -27,14 +27,14 @@ handoff from an approved design to code.
 <li>Reviewed work record</li>
 </ol>
 </div>
-<div class="dlc-phase">
+<div class="af-phase">
 <b>Build</b>
 <small>Agent, branch, PR</small>
 <ol start="7">
 <li>Branch and implementation</li>
 </ol>
 </div>
-<div class="dlc-phase">
+<div class="af-phase">
 <b>Verify</b>
 <small>Checks, review, merge</small>
 <ol start="8">
@@ -42,7 +42,7 @@ handoff from an approved design to code.
 <li>Review and merge</li>
 </ol>
 </div>
-<div class="dlc-phase">
+<div class="af-phase">
 <b>Finish</b>
 <small>Merged CI, close ticket</small>
 <ol start="10">

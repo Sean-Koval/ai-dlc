@@ -28,6 +28,8 @@ the first column instead of a bare "capability"; the files and options keep thei
 current names ([#203](https://github.com/Sean-Koval/ai-dlc/issues/203) tracks any
 rename).
 
+<div class="af-table--stack" markdown>
+
 | Say | What it is | Where |
 | --- | --- | --- |
 | Project role or feature | A choice made at project creation or adoption: the six roles (`specs`, `tracker`, `knowledge`, `scm`, `deploy`, `agent-client`) and the optional features `backend` and `frontend` | `--capability` on `project init` and `project adopt`; the Copier question `capabilities` in `project-templates/copier.yml`; `CAPABILITIES` and `OPTIONAL_CAPABILITIES` in `setup/templates.py` |
@@ -38,3 +40,17 @@ rename).
 | OpenSpec capability | One specification directory under `openspec/specs/` (47 today); the freeze stops new ones outside the in-scope list | `openspec/specs/<name>/spec.md` |
 | Component contract | How a selected role resolves to installation modules and provider guidance | `modules/components.json`; OpenSpec `component-capability-contract` |
 | Plain English | "Something the product can do" in prose | Prefer "feature" |
+
+</div>
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Architecture](../architecture.md) Its ownership layers, services, provider
+  boundaries and source packages.
+- [Workflow plugin](../workflows/workflow-plugin.md) The optional plugin a team
+  harness can pin and run with or without.
+- [ADR 0001](../decisions/0001-refocus-ai-dlc.md) The scope freeze and in-scope list.
+
+</div>

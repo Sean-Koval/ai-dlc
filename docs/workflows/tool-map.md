@@ -26,11 +26,15 @@ Projects may omit roles they do not need. Confirm the actual mapping in the
 project's `ai-dlc.toml`; do not infer an account, workspace, repository, or
 environment from these defaults.
 
-GitHub Issues and Projects is the default and recommended work tracker with
-recorded live evidence. Jira Cloud is kept for the local work lifecycle pending
-its live workflow qualification. Plane is unsupported and unqualified: scaffolding
-refuses it without `--allow-unsupported`, and doctor reports it as unsupported.
-The Linear adapter has been removed.
+### Which trackers are supported
+
+- GitHub Issues and Projects is the default and recommended work tracker with
+  recorded live evidence.
+- Jira Cloud is kept for the local work lifecycle pending its live workflow
+  qualification.
+- Plane is unsupported and unqualified: scaffolding refuses it without
+  `--allow-unsupported`, and doctor reports it as unsupported.
+- The Linear adapter has been removed.
 
 hangar intake, not ai-dlc, starts agent jobs from tickets; see the
 [tracker boundary](../architecture.md#tracker-boundary-with-hangar)
@@ -38,6 +42,8 @@ and set `[work] tracker_writes = "finish-only"` where both are used. The
 [Jira preparation record](https://github.com/Sean-Koval/ai-dlc/blob/main/docs/verification/jira-cloud-new-work.md)
 lists prerequisites and limits; adapter availability alone does not establish
 readiness.
+
+### Which roles the work cycle needs
 
 The evidence-gated work cycle requires configured tracker and SCM roles. The
 runtime keeps compatibility fallbacks for local OpenSpec and GitHub, which choose
@@ -64,9 +70,13 @@ every skill above plus `document-review`, `document-organize`, `design-brief` an
 `design-evaluate`, namespaced as `ai-dlc-workflow:<skill>`, with an
 `ai-dlc-workflow` guide skill.
 
-The plugin's hooks run without the CLI. They deny destructive commands, delegate
-to `ai-dlc hook` only in adopted repositories outside hangar, and never apply
-the bound-push policy in hangar. Repository-rendered hooks below require the CLI.
+The plugin's hooks run without the CLI. They:
+
+- deny destructive commands
+- delegate to `ai-dlc hook` only in adopted repositories outside hangar
+- never apply the bound-push policy in hangar
+
+Repository-rendered hooks below require the CLI.
 
 Skills provide judgment patterns; provider instructions define vendor
 operations; ai-dlc services own validation and mutation boundaries. A skill
@@ -74,21 +84,27 @@ cannot bypass completion gates or expand the user's authorization.
 
 ## Portable enrollment boundary
 
-A private profile repository owns the portable `ai-dlc-profile.toml` and is
-enrolled by pinned revision. A second machine enrolls that same revision but
-maintains its own machine binding for paths, account selection, and
-environment-variable names.
+- A private profile repository owns the portable `ai-dlc-profile.toml` and is
+  enrolled by pinned revision.
+- A second machine enrolls that same revision but maintains its own machine
+  binding for paths, account selection, and environment-variable names.
+- The project repository owns shared policy.
+- An external password manager, keychain, or secret injector owns credential
+  values and supplies them transiently through the process environment.
+- Codex and Claude own their generated client configuration.
 
-The project repository owns shared policy. An external password manager,
-keychain, or secret injector owns credential values and supplies them
-transiently through the process environment. Codex and Claude own their
-generated client configuration. Never commit `.env` files or credential values.
+Never commit `.env` files or credential values.
+
+### Enrollment commands and setup
 
 `ai-dlc machine status`, `plan`, `apply`, `sync`, and `doctor` own the local
-enrollment lifecycle; machine enrollment mutations are CLI-only. Existing
-Obsidian vaults support portal linking and explicit local project mounts; vault
-creation is not provided. Guided setup exists for GitHub, Jira Cloud and the
-unsupported Plane adapter.
+enrollment lifecycle; machine enrollment mutations are CLI-only.
+
+Existing Obsidian vaults support portal linking and explicit local project
+mounts; vault creation is not provided. Guided setup exists for GitHub, Jira
+Cloud and the unsupported Plane adapter.
+
+### What MCP serves
 
 MCP serves the work, knowledge, tracker, doctor, project-document and workspace tools.
 Their names join CLI words with underscores: `work_pr` is `ai-dlc work pr`.
@@ -120,17 +136,24 @@ Every `tracker_*` write refuses `exec:agent`.
 ### Optional publication hook
 
 `bound-push` is selected separately through a supported client's `required_hooks`.
-Its project-only `agents.bound_push_policy` defaults to `all-branches`, requiring
-reviewed tracker-bound work for covered push and PR-create commands. Explicit
-`tracked-branches` also allows a known branch with no associated record after a
-complete readable inventory. Every associated record must still pass local
-validation; malformed or unreadable inventory cannot grant an exemption.
+
+- Its project-only `agents.bound_push_policy` defaults to `all-branches`,
+  requiring reviewed tracker-bound work for covered push and PR-create commands.
+- Explicit `tracked-branches` also allows a known branch with no associated
+  record after a complete readable inventory.
+
+Every associated record must still pass local validation; malformed or
+unreadable inventory cannot grant an exemption.
 
 Selecting a policy alone does not enable a hook or expand supported client
 coverage. Hook coverage is a minimum client version per client (`claude-code`
-2.1.0, `codex` 0.151.0 in `agents/capabilities.toml`). A configured version
-below it refuses, a newer one is accepted and an unset version is accepted with
-a warning. The floor is not a qualification record. See
+2.1.0, `codex` 0.151.0 in `agents/capabilities.toml`):
+
+- A configured version below it refuses.
+- A newer one is accepted.
+- An unset version is accepted with a warning.
+
+The floor is not a qualification record. See
 [the workflow decision](../development-workflow.md#when-a-work-record-is-needed)
 for the configuration example.
 
@@ -185,17 +208,23 @@ map; name a required environment variable, never its value.
 
 ## Optional Design PM route
 
-For interface work, `design-brief` links the shaped outcome and RQ IDs to a
-draft brief, reviewed task rubric and explicit budget. The user's existing
-visual tool performs generation. `design-evaluate` records candidate-specific
-observations, required failures, ratings and unverified checks. No extra
-service, fixed model or paid tool is required. Follow
+For interface work:
+
+1. `design-brief` links the shaped outcome and RQ IDs to a draft brief, reviewed
+   task rubric and explicit budget.
+2. The user's existing visual tool performs generation.
+3. `design-evaluate` records candidate-specific observations, required failures,
+   ratings and unverified checks.
+
+No extra service, fixed model or paid tool is required. Follow
 [design to implementation](design-to-implementation.md#optional-interface-evaluation)
 for the four portable templates; the tracker and finish gates stay authoritative.
 
 ## Documentation and private workspace tools
 
 ??? note "MCP documentation and workspace tools"
+
+    <div class="af-table--names" markdown>
 
     | MCP tool | CLI counterpart | Purpose |
     |---|---|---|
@@ -212,6 +241,8 @@ for the four portable templates; the tracker and finish gates stay authoritative
     | CLI only | `project workspace-init --shell` | Preview the owned bash, zsh or fish PATH section; `--apply` writes after ownership checks |
     | `project_workspace_check` | `project workspace-check` | Report installation, shell activation, each mount binding and link navigation separately; read-only, native client not assessed |
 
+    </div>
+
 Project-document search and read cover repository files, never private notes;
 the `knowledge_*` tools remain for those. Declare additional Markdown per call
 with repeated `--source` (MCP `sources`); nothing is persisted. The
@@ -224,6 +255,7 @@ explains ownership, packet review, baselines and workspace use.
 existing `openspec/` directory mounts; omit `--preview` to apply. The MCP
 `project_vault_mount_preview` tool uses the same read-only plan. Portal mode
 remains the default, and mounting does not expand private knowledge access.
+
 `ai-dlc project workspace-check` (MCP `project_workspace_check`) diagnoses the
 executable, shell activation, bindings and navigation without changing them.
 
@@ -236,10 +268,11 @@ frontmatter (merged PR, merge commit, author) that
 `learning` text alongside its existing `handoff`. Missing knowledge leaves the
 note pending and preserves completion.
 
-`work start` returns up to five matching learning paths and first lines; read
-relevant notes before implementing. Session start recalls notes for the branch's
-bound work. Stop reminds the agent once per session for bound work, using only
-local counts.
+- `work start` returns up to five matching learning paths and first lines; read
+  relevant notes before implementing.
+- Session start recalls notes for the branch's bound work.
+- Stop reminds the agent once per session for bound work, using only local
+  counts.
 
 ### Local frontend evidence
 
@@ -251,9 +284,12 @@ See [frontend smoke and capture](design-to-implementation.md#frontend-smoke-and-
 
 ## Local FDE engagement documents
 
-`ai-dlc fde scaffold SLUG --title TITLE` creates an engagement charter, seven
-stage landing pages and portable guidance beneath repository docs; `--dry-run`
-returns the proposed content without writing. `ai-dlc fde check SLUG` validates
-structure, lifecycle states and preceding exit evidence. See the
+- `ai-dlc fde scaffold SLUG --title TITLE` creates an engagement charter, seven
+  stage landing pages and portable guidance beneath repository docs; `--dry-run`
+  returns the proposed content without writing.
+- `ai-dlc fde check SLUG` validates structure, lifecycle states and preceding
+  exit evidence.
+
+See the
 [FDE runbook](../runbooks/fde-documents.md); Confluence publication is not
 implemented.
