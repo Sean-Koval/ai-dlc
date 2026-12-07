@@ -1,0 +1,55 @@
+{
+  "decisions": [
+    {
+      "bound": {
+        "changes/KAN-545.security.md": "3117a98f7eb9a363af475e23bd92a1fb45112c8b2498b34c13bc0865cbe57684"
+      },
+      "outcome": "updated",
+      "reason": "KAN-545: changelog fragment for find leaving customer record paths out.",
+      "reviewer": "Claude (agent)",
+      "target": "changes/KAN-545.security.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/architecture.md": "788b593066fcd5d1c9eb9ebbc3869971131d3ddb3ea3396bc8b9a6ea48ca8b55",
+        "docs/architecture.md": "d180762ec90f2ed879db60e65997a05c8a7dc9e1f5627fecbefab188b9818c9d",
+        "src/ai_dlc/documentation/knowledge.py": "c8614e359826dcede6e1fa6684179fd472cc430312cf842fa5cb6523e6ee6b3c"
+      },
+      "outcome": "reviewed-no-change",
+      "reason": "KAN-545: find filters customer records inside Knowledge; no package or entry point moves.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/architecture.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/design/local-and-shared-knowledge.md": "dda625604166b9fffe1120b9d4b69a9d919e36a1c66352d8de79c3d718083bab",
+        "docs/design/local-and-shared-knowledge.md": "0035b391ba8f9fb596cfe76b8e5b594f9749be494688b17d351702383486185a",
+        "src/ai_dlc/documentation/knowledge.py": "c8614e359826dcede6e1fa6684179fd472cc430312cf842fa5cb6523e6ee6b3c"
+      },
+      "outcome": "reviewed-no-change",
+      "reason": "KAN-545: the page does not describe the customer boundary, which the customer runbook and ADR 0007 own.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/local-and-shared-knowledge.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/runbooks/customer-knowledge.md": "d22c04b0b05bd35557a43b8dbeb426712090028b5182522da2bfc463ee5e88ac",
+        "docs/runbooks/customer-knowledge.md": "96789ff1107c5bc71e64e264d7efa53261e750e965a1ba2d67e70e336b85b4a4"
+      },
+      "outcome": "updated",
+      "reason": "KAN-545: the runbook says find leaves a customer record's path out where reads refuse it.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/runbooks/customer-knowledge.md"
+    },
+    {
+      "bound": {
+        "tests/test_knowledge_customer_reads.py": "2206dec2feb1e1ba0f6673fd0494960591c90b5bc4a9fc36d64bab6fb01b67c9"
+      },
+      "outcome": "updated",
+      "reason": "KAN-545: tests cover find in a team repository, in a customer repository with another project's record, and with unparsable frontmatter, plus the CLI.",
+      "reviewer": "Claude (agent)",
+      "target": "tests/test_knowledge_customer_reads.py"
+    }
+  ],
+  "schema": 2
+}
