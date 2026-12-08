@@ -1,0 +1,55 @@
+{
+  "decisions": [
+    {
+      "bound": {
+        "changes/KAN-548.security.md": "3d4f2251823f6995431d92d29b3284d433d9171e5554f0b58b2ac0ebd991d3e3"
+      },
+      "outcome": "updated",
+      "reason": "KAN-548: changelog fragment for learning recall leaving customer notes out.",
+      "reviewer": "Claude (agent)",
+      "target": "changes/KAN-548.security.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/architecture.md": "788b593066fcd5d1c9eb9ebbc3869971131d3ddb3ea3396bc8b9a6ea48ca8b55",
+        "docs/architecture.md": "d180762ec90f2ed879db60e65997a05c8a7dc9e1f5627fecbefab188b9818c9d",
+        "src/ai_dlc/documentation/knowledge.py": "d57cf8bbb55d383503addf2241a63a7b023a750944e658d49357e8c5c854f06d"
+      },
+      "outcome": "reviewed-no-change",
+      "reason": "KAN-548: recall reuses the find filter inside Knowledge; no package or entry point moves.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/architecture.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/design/local-and-shared-knowledge.md": "dda625604166b9fffe1120b9d4b69a9d919e36a1c66352d8de79c3d718083bab",
+        "docs/design/local-and-shared-knowledge.md": "0035b391ba8f9fb596cfe76b8e5b594f9749be494688b17d351702383486185a",
+        "src/ai_dlc/documentation/knowledge.py": "d57cf8bbb55d383503addf2241a63a7b023a750944e658d49357e8c5c854f06d"
+      },
+      "outcome": "reviewed-no-change",
+      "reason": "KAN-548: the page does not describe the customer boundary, which the customer runbook and ADR 0007 own.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/design/local-and-shared-knowledge.md"
+    },
+    {
+      "bound": {
+        "catalog:docs/runbooks/customer-knowledge.md": "d22c04b0b05bd35557a43b8dbeb426712090028b5182522da2bfc463ee5e88ac",
+        "docs/runbooks/customer-knowledge.md": "e7a12d95481b840ea34f8f365e916eafd970f3b19c5e5b67ff35970475e84194"
+      },
+      "outcome": "updated",
+      "reason": "KAN-548: the runbook says learning recall leaves a customer record out where reads refuse it.",
+      "reviewer": "Claude (agent)",
+      "target": "docs/runbooks/customer-knowledge.md"
+    },
+    {
+      "bound": {
+        "tests/test_knowledge_customer_reads.py": "63418ccf1b71d7e36d012e7e35e1424ad5bcaa873c7ae8ff8e1309e7e226f524"
+      },
+      "outcome": "updated",
+      "reason": "KAN-548: a test recalls learnings in a team and a customer repository, with a plain and an oversized customer note.",
+      "reviewer": "Claude (agent)",
+      "target": "tests/test_knowledge_customer_reads.py"
+    }
+  ],
+  "schema": 2
+}
