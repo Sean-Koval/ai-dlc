@@ -163,6 +163,35 @@ def test_find_refuses_an_oversized_customer_record_in_any_spelling(tmp_path, hea
     assert found_paths(repo) == ["records/team.md"]
 
 
+MARKED = "<!-- ai-dlc:op:x -->\n\n---\n{}\n---\nsplunk outage at a customer\n"
+
+
+@pytest.mark.parametrize(
+    "header",
+    ["boundary: !!str customer", "b: &c customer\nboundary: *c", 'boundary: "\\x63ustomer"'],
+)
+def test_recall_reads_a_header_after_marker_lines(tmp_path, header):
+    repo = knowledge_repo(tmp_path / "repo")
+    (repo / "learnings").mkdir()
+    (repo / "learnings/marked.md").write_text(MARKED.format(header))
+    assert Knowledge(repo).recall(["splunk"]) == []
+    assert "learnings/marked.md" not in found_paths(repo)
+
+
+@pytest.mark.parametrize("toml", [TEAM, CUSTOMER])
+def test_recall_returns_no_customer_learning(tmp_path, toml):
+    repo = knowledge_repo(tmp_path / "repo", toml)
+    (repo / "learnings").mkdir()
+    customer = "---\nboundary: customer\n---\nsplunk outage at a customer\n"
+    (repo / "learnings/customer.md").write_text(customer)
+    big = "---\nboundary : customer\n---\n" + "splunk outage at a customer\n" * 4000
+    (repo / "learnings/big.md").write_text(big)
+    (repo / "learnings/team.md").write_text("splunk lesson for everyone\n")
+    found = Knowledge(repo).recall(["splunk"])
+    assert [item["path"].replace("\\", "/") for item in found] == ["learnings/team.md"]
+    assert found[0]["first_line"] == "splunk lesson for everyone"
+
+
 def test_a_relative_location_is_relative_to_the_configuration_not_the_cwd(tmp_path, monkeypatch):
     root = tmp_path / "project"
     knowledge_repo(root / "knowledge", CUSTOMER)
